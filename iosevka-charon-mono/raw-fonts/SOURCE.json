@@ -1,0 +1,29 @@
+{
+  "repository": "google/fonts",
+  "path": "ofl/iosevkacharonmono",
+  "commit": "8064df88b17c53a56c84330e31566fbb972726cb",
+  "commit_date": "2026-11-14T15:43:56Z",
+  "downloaded_at": "2026-12-02T13:43:22+00:00",
+  "files": {
+    "IosevkaCharonMono-Regular.ttf": {
+      "sha256": "ae87c9bc7baae0a18e78cbe498d967865c251cae20fffa0c34e5937ce118f845",
+      "bytes": 1461020
+    },
+    "IosevkaCharonMono-Bold.ttf": {
+      "sha256": "d5a0e6259a77a98b086897b3b86f120c1170b85ab5e82f527cf810e239f082cf",
+      "bytes": 1455044
+    },
+    "IosevkaCharonMono-Italic.ttf": {
+      "sha256": "9c2df07a74f0fcd1b79da18a7c936a25f07cd665363a8b9bc89310f80a84a551",
+      "bytes": 1546536
+    },
+    "IosevkaCharonMono-BoldItalic.ttf": {
+      "sha256": "bc533014f84b7dab2330a8789fd012a539649c8f4b7a20b66048f7767875612a",
+      "bytes": 1543920
+    },
+    "OFL.txt": {
+      "sha256": "b2aef7a8ad51392460dab003ae1ea352b7a46bf1ec732ca5fea723b69ce1d8aa",
+      "bytes": 4385
+    }
+  }
+}

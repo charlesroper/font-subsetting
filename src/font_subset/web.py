@@ -1,0 +1,167 @@
+"""Stylesheet and specimen generation."""
+
+from __future__ import annotations
+
+import html
+import unicodedata
+from datetime import date
+from string import Template
+
+from .config import FontConfig
+from .subset import atomic_write_text
+
+STATUS_LINES = (
+    "Claude 3.7 Sonnet · 128k context",
+    "API 99.95% uptime · latency 180 ms · 42.3% faster",
+    "∞ — ▲ ▼ · 3.00 USD/M tokens",
+)
+DIGIT_COLUMNS = (
+    "0123456789",
+    "0000000000",
+    "1111111111",
+    "8888888888",
+    "1,234.56",
+    "99.99%",
+)
+
+
+def render_stylesheet(config: FontConfig, manifest: dict) -> str:
+    """Write one @font-face block per configured face."""
+    commit = str(manifest.get("commit", "unknown"))
+    header = (
+        "/*\n"
+        f" * {config.family}, a web subset of {config.upstream_family}.\n"
+        f" * Upstream: https://github.com/{config.repository}/tree/"
+        f"{commit}/{config.source_path}\n"
+        f" * {config.copyright}\n"
+        " * Licensed under the SIL Open Font License, Version 1.1; see OFL.txt.\n"
+        " */\n"
+    )
+    blocks = []
+    for face in config.faces:
+        blocks.append(
+            "@font-face {\n"
+            f'  font-family: "{config.family}";\n'
+            f"  font-style: {face.style};\n"
+            f"  font-weight: {face.weight};\n"
+            "  font-display: swap;\n"
+            f'  src: url("{face.output}") format("woff2");\n'
+            f"  unicode-range: {config.unicode_range};\n"
+            "}\n"
+        )
+    return header + "\n".join(blocks)
+
+
+def render_specimen(
+    config: FontConfig, manifest: dict, reports: dict[str, object]
+) -> str:
+    """Fill the per-font template with faces, samples and the codepoint checklist."""
+    commit = str(manifest.get("commit", "unknown"))
+    commit_short = commit[:7] if commit != "unknown" else commit
+    commit_date = str(manifest.get("commit_date") or "date unknown")
+    today = date.today()
+
+    core = sorted(config.core)
+    margin = sorted(config.margin - config.core)
+    template = Template((config.directory / config.template).read_text(encoding="utf-8"))
+    return template.substitute(
+        font_faces=render_stylesheet(config, manifest),
+        family=html.escape(config.family),
+        upstream_family=html.escape(config.upstream_family),
+        commit=commit_short,
+        commit_date=html.escape(commit_date),
+        generated_date=f"{today.day} {today:%B %Y}",
+        total_glyphs=len(config.codepoints),
+        core_count=len(core),
+        margin_count=len(margin),
+        face_cards=_face_cards(config),
+        digit_rows=_digit_rows(config),
+        core_glyphs=_glyph_cards(core),
+        margin_glyphs=_glyph_cards(margin),
+        face_sizes=_face_sizes(config, reports),
+    )
+
+
+def write_web_outputs(
+    config: FontConfig, manifest: dict, reports: dict[str, object]
+) -> tuple[str, str]:
+    """Write the stylesheet and specimen atomically; return their filenames."""
+    config.dist_dir.mkdir(parents=True, exist_ok=True)
+    atomic_write_text(
+        config.dist_dir / config.stylesheet, render_stylesheet(config, manifest)
+    )
+    atomic_write_text(
+        config.dist_dir / config.specimen, render_specimen(config, manifest, reports)
+    )
+    return config.stylesheet, config.specimen
+
+
+def _face_cards(config: FontConfig) -> str:
+    cards = []
+    for face in config.faces:
+        style = (
+            f'font-family: "{config.family}"; '
+            f"font-weight: {face.weight}; font-style: {face.style};"
+        )
+        lines = "\n".join(
+            f'<p class="sample specimen-text" style=\'{style}\'>{html.escape(line)}</p>'
+            for line in STATUS_LINES
+        )
+        cards.append(
+            '<article class="specimen-card">'
+            f"<h3>{html.escape(face.role)} · {face.weight} · {face.style}</h3>"
+            f"{lines}"
+            f'<p class="caption">{face.style} · {face.weight}</p>'
+            "</article>"
+        )
+    return "\n".join(cards)
+
+
+def _digit_rows(config: FontConfig) -> str:
+    rows = []
+    for face in config.faces:
+        style = (
+            f'font-family: "{config.family}"; '
+            f"font-weight: {face.weight}; font-style: {face.style};"
+        )
+        cells = "".join(f'<td style=\'{style}\'>{html.escape(value)}</td>' for value in DIGIT_COLUMNS)
+        rows.append(
+            "<tr>"
+            f"<th scope=\"row\">{html.escape(face.role)}<span>{face.weight} · {face.style}</span></th>"
+            f"{cells}"
+            "</tr>"
+        )
+    return "\n".join(rows)
+
+
+def _glyph_cards(codepoints: list[int]) -> str:
+    cards = []
+    for codepoint in codepoints:
+        character = chr(codepoint)
+        name = unicodedata.name(character, "UNNAMED CHARACTER")
+        blank = unicodedata.category(character)[0] in {"Z", "C"}
+        class_name = "glyph is-blank" if blank else "glyph"
+        display = "" if blank else html.escape(character)
+        cards.append(
+            f'<li class="{class_name}" title="U+{codepoint:04X} {html.escape(name)}">'
+            f'<span class="glyph-char" aria-hidden="true">{display}</span>'
+            f'<span class="glyph-cp">U+{codepoint:04X}</span>'
+            f'<span class="glyph-name">{html.escape(name)}</span>'
+            "</li>"
+        )
+    return "\n".join(cards)
+
+
+def _face_sizes(config: FontConfig, reports: dict[str, object]) -> str:
+    rows = []
+    for face in config.faces:
+        report = reports.get(face.role)
+        size = getattr(report, "size", 0)
+        rows.append(
+            "<tr>"
+            f"<th scope=\"row\">{html.escape(face.role)}</th>"
+            f"<td><code>{html.escape(face.output)}</code></td>"
+            f"<td>{size:,} B</td>"
+            "</tr>"
+        )
+    return "\n".join(rows)

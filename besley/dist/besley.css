@@ -1,0 +1,45 @@
+/*
+ * Besley web subset, clamped to the 400--800 weight axis.
+ * Upstream: https://github.com/indestructible-type/Besley
+ * Copyright 2022 The Besley Project Authors.
+ * Licensed under the SIL Open Font License, Version 1.1; see OFL.txt.
+ */
+
+@font-face {
+  font-family: "Besley";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("Besley-Roman-subset.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Besley";
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("Besley-Italic-subset.woff2") format("woff2");
+}
+
+/* Lower-case letters become small capitals (smcp); capitals become small
+   capitals too (c2sc). The longhand maps to both features and composes with
+   the figure utilities below. */
+.small-caps {
+  font-variant-caps: all-small-caps;
+}
+
+/* Tabular lining figures: tnum keeps every digit on the same advance width;
+   lining figures are the default, but the longhand states the intent. */
+.tabular-figures {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Old-style figures: onum moves digits off the baseline. */
+.old-style-figures {
+  font-variant-numeric: oldstyle-nums;
+}
+
+/* Tabular and old-style are separate choices and can be combined. */
+.tabular-figures.old-style-figures {
+  font-variant-numeric: tabular-nums oldstyle-nums;
+}

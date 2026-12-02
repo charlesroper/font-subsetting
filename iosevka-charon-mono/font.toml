@@ -1,0 +1,77 @@
+[font]
+family = "Iosevka Charon Mono Subset"
+upstream_family = "Iosevka Charon Mono"
+copyright = "Copyright 2015-2025 The Iosevka Project Authors."
+licence = "OFL.txt"
+stylesheet = "iosevka-charon-mono.css"
+specimen = "specimen.html"
+template = "specimen_template.html"
+max_face_bytes = 32768
+fixed_pitch = true
+
+[source]
+repository = "google/fonts"
+path = "ofl/iosevkacharonmono"
+
+[subset]
+core = [
+  "U+0020-007E",
+  "U+00B7",
+  "U+2014",
+  "U+221E",
+  "U+25B2",
+  "U+25BC",
+]
+margin = [
+  "U+00A0-00FF",
+  "U+2013",
+  "U+2018-201D",
+  "U+2026",
+]
+features = [
+  "ccmp",
+  "locl",
+  "lnum",
+  "onum",
+  "zero",
+  "frac",
+  "numr",
+  "dnom",
+]
+required_features = [
+  "locl",
+  "lnum",
+  "onum",
+  "zero",
+  "frac",
+  "numr",
+  "dnom",
+]
+
+[[faces]]
+role = "Regular"
+source = "IosevkaCharonMono-Regular.ttf"
+output = "IosevkaCharonMono-Regular-subset.woff2"
+weight = 400
+style = "normal"
+
+[[faces]]
+role = "Bold"
+source = "IosevkaCharonMono-Bold.ttf"
+output = "IosevkaCharonMono-Bold-subset.woff2"
+weight = 700
+style = "normal"
+
+[[faces]]
+role = "Italic"
+source = "IosevkaCharonMono-Italic.ttf"
+output = "IosevkaCharonMono-Italic-subset.woff2"
+weight = 400
+style = "italic"
+
+[[faces]]
+role = "Bold Italic"
+source = "IosevkaCharonMono-BoldItalic.ttf"
+output = "IosevkaCharonMono-BoldItalic-subset.woff2"
+weight = 700
+style = "italic"

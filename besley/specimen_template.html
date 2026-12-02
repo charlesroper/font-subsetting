@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Besley — Glyph Audit</title>
+<style>
+@font-face {
+  font-family: "Besley";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("Besley-Roman-subset.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Besley";
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("Besley-Italic-subset.woff2") format("woff2");
+}
+
+:root {
+  --paper: #f3ede2;
+  --paper-deep: #e8dfd0;
+  --card: #fffdf8;
+  --ink: #1b1714;
+  --muted: #6c6157;
+  --line: #d6caba;
+  --accent: #912f24;
+  --accent-soft: #f0d9d3;
+  --wght: 400;
+  --style: normal;
+  --features: "smcp" 0, "c2sc" 0, "tnum" 0, "onum" 0, "ss01" 0;
+  --font-ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 85% 0%, rgba(145, 47, 36, 0.07), transparent 34rem),
+    var(--paper);
+  color: var(--ink);
+  font-family: "Besley", Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+/* Masthead ---------------------------------------------------------------- */
+
+.hero {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 4.5rem 2.5rem 2.6rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2.5rem;
+  align-items: end;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(3.2rem, 7vw, 6.4rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+h1 em {
+  display: block;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+.lede {
+  max-width: 42rem;
+  margin: 1.5rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 1.7rem 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.meta span::before {
+  content: "·";
+  margin-right: 0.6rem;
+  color: var(--accent);
+}
+
+.meta span:first-child::before { content: none; }
+
+.meta code {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.total {
+  min-width: 10rem;
+  padding-left: 2.2rem;
+  border-left: 1px solid var(--line);
+  text-align: right;
+}
+
+.total-number {
+  display: block;
+  font-size: clamp(3.4rem, 6vw, 5.5rem);
+  line-height: 0.82;
+  font-style: italic;
+  color: var(--accent);
+}
+
+.total-label {
+  display: block;
+  margin-top: 0.7rem;
+  font-family: var(--font-ui);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Sticky toolbar ---------------------------------------------------------- */
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgba(243, 237, 226, 0.93);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.toolbar-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0.7rem 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1.7rem;
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.tool-label {
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--card);
+}
+
+.seg {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 0.42rem 0.85rem;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.seg + .seg { border-left: 1px solid var(--line); }
+
+.seg.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.seg:focus-visible,
+.toggle input:focus-visible + span,
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.weight-group input[type="range"] {
+  width: 8.5rem;
+  accent-color: var(--accent);
+  cursor: ew-resize;
+}
+
+#weight-value {
+  min-width: 2.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  text-align: right;
+}
+
+.features-group {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.toggle {
+  position: relative;
+  cursor: pointer;
+}
+
+.toggle input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+}
+
+.toggle span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28rem;
+  padding: 0.35rem 0.62rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  line-height: 1.1;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.toggle span i {
+  font-style: normal;
+  font-size: 0.54rem;
+  letter-spacing: 0.04em;
+  opacity: 0.62;
+}
+
+.toggle input:checked + span {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fffaf3;
+}
+
+.toggle input:checked + span i { opacity: 0.78; }
+
+/* Live feature preview ---------------------------------------------------- */
+
+.toolbar-preview {
+  border-top: 1px solid rgba(214, 202, 186, 0.7);
+  background: rgba(255, 253, 248, 0.45);
+}
+
+.toolbar-preview-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0.26rem 2.5rem 0.3rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+}
+
+.preview-label {
+  font-family: var(--font-ui);
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.preview-text {
+  font-family: "Besley", Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  font-style: var(--style);
+  font-variation-settings: "wght" var(--wght);
+  font-feature-settings: var(--features);
+  font-synthesis: none;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+}
+
+.preview-hint {
+  margin-left: auto;
+  font-family: var(--font-ui);
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Main layout ------------------------------------------------------------- */
+
+main {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 2.8rem 2.5rem 6rem;
+}
+
+section { scroll-margin-top: 8rem; }
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--ink);
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+.section-head .count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.section-note {
+  max-width: 62ch;
+  margin: 0.55rem 0 1.35rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Specimen strip ---------------------------------------------------------- */
+
+.specimen-band { margin-bottom: 4.5rem; }
+
+.specimen-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+.specimen-card {
+  min-height: 13.5rem;
+  padding: 1.25rem 1.15rem 1.15rem;
+  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.specimen-card h3 {
+  margin: 0 0 auto;
+  font-family: var(--font-ui);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sample {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.3;
+  font-style: var(--style);
+  font-variation-settings: "wght" var(--wght);
+  font-synthesis: none;
+}
+
+.sample.secondary {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.sample.welsh {
+  font-size: 1.32rem;
+  letter-spacing: 0.01em;
+}
+
+.specimen-smallcaps {
+  margin: 0;
+  font-size: 1.55rem;
+  line-height: 1.25;
+  font-style: var(--style);
+  font-variation-settings: "wght" var(--wght);
+  font-feature-settings: "smcp" 1, "c2sc" 1;
+}
+
+.sample.dingbats {
+  font-size: 1.7rem;
+  line-height: 1.35;
+  letter-spacing: 0.12em;
+}
+
+.caption {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.58rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.figures {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: auto;
+  font-style: var(--style);
+  font-variation-settings: "wght" var(--wght);
+  font-variant-numeric: tabular-nums;
+}
+
+.figures td {
+  padding: 0.16rem 0;
+  font-size: 1.02rem;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.figures td:first-child {
+  padding-right: 0.8rem;
+  font-family: var(--font-ui);
+  font-size: 0.58rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+}
+
+.figures .total-row td {
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--line);
+}
+
+/* Glyph sections ---------------------------------------------------------- */
+
+.category { margin-top: 3.6rem; }
+
+.glyph-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.glyph {
+  min-height: 8.6rem;
+  padding: 0.75rem 0.45rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+
+.glyph:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.glyph-char {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.4rem;
+  font-size: 2rem;
+  line-height: 1.05;
+  font-style: var(--style);
+  font-variation-settings: "wght" var(--wght);
+  font-feature-settings: var(--features);
+  font-synthesis: none;
+}
+
+.glyph.is-blank .glyph-char {
+  min-width: 2.4rem;
+  border: 1px dashed var(--line);
+  border-radius: 3px;
+}
+
+.glyph-cp {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+}
+
+.glyph-name {
+  font-family: var(--font-ui);
+  font-size: 0.6rem;
+  line-height: 1.32;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  margin: 0;
+  padding: 2.4rem 1rem;
+  border: 1px dashed var(--line);
+  text-align: center;
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* Footer ------------------------------------------------------------------ */
+
+footer {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 1.8rem 2.5rem 3rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+}
+
+footer p { margin: 0; }
+
+footer code {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+}
+
+/* Responsive -------------------------------------------------------------- */
+
+@media (max-width: 1120px) {
+  .specimen-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .specimen-card:last-child { grid-column: span 2; }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 3.2rem 1.35rem 2rem;
+  }
+  .total {
+    padding: 1rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    text-align: left;
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+  }
+  .total-label { margin-top: 0; }
+  .toolbar-inner { padding: 0.6rem 1.35rem; gap: 0.5rem 0.9rem; }
+  .toolbar-preview-inner { padding: 0.24rem 1.35rem 0.28rem; }
+  .preview-hint { display: none; }
+  .features-group { flex-basis: 100%; }
+  .features-group .tool-label { display: none; }
+  .toggles {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.1rem;
+    scrollbar-width: none;
+  }
+  .toggles::-webkit-scrollbar { display: none; }
+  section { scroll-margin-top: 8rem; }
+  main { padding: 2rem 1.35rem 4rem; }
+  footer { padding: 1.6rem 1.35rem 2.5rem; }
+}
+
+@media (max-width: 560px) {
+  .specimen-grid { grid-template-columns: 1fr; }
+  .specimen-card:last-child { grid-column: auto; }
+  .glyph-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+  .tool-group .tool-label { display: none; }
+  .weight-group input[type="range"] { width: 4.5rem; }
+  .seg { padding: 0.4rem 0.7rem; }
+}
+
+@media (max-width: 380px) {
+  .preview-text { font-size: 1.15rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .glyph { transition: none; }
+  .glyph:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div>
+    <p class="eyebrow">Variable font · Glyph audit</p>
+    <h1>Besley <em>glyph audit</em></h1>
+    <p class="lede">
+      Every glyph in the Western European, Welsh and full symbol subset,
+      set across the 400–800 weight axis. Toggle an OpenType feature and the
+      whole grid and the live preview follow.
+    </p>
+    <p class="meta">
+      <span><strong>${total_glyphs}</strong> glyphs</span>
+      <span>${category_count} categories</span>
+      <span>Roman &amp; Italic</span>
+      <span>Upstream <code>${upstream_sha}</code></span>
+    </p>
+  </div>
+  <div class="total" aria-label="${total_glyphs} glyphs">
+    <span class="total-number">${total_glyphs}</span>
+    <span class="total-label">glyphs in the subset</span>
+  </div>
+</header>
+
+<nav class="toolbar" aria-label="Specimen controls">
+  <div class="toolbar-inner">
+    <div class="tool-group">
+      <span class="tool-label">Style</span>
+      <div class="segmented" role="group" aria-label="Typeface style">
+        <button type="button" class="seg is-active" data-style="normal" aria-pressed="true">Roman</button>
+        <button type="button" class="seg" data-style="italic" aria-pressed="false">Italic</button>
+      </div>
+    </div>
+
+    <div class="tool-group weight-group">
+      <label class="tool-label" for="weight">Weight</label>
+      <input id="weight" type="range" min="400" max="800" step="10" value="400" aria-label="Weight" aria-describedby="weight-value">
+      <output id="weight-value" for="weight">400</output>
+    </div>
+
+    <div class="tool-group features-group">
+      <span class="tool-label">Features</span>
+      <div class="toggles" role="group" aria-label="OpenType features for the glyph grid">
+        <label class="toggle"><input type="checkbox" data-feature="smcp"><span>Small Caps <i>smcp</i></span></label>
+        <label class="toggle"><input type="checkbox" data-feature="c2sc"><span>All Small Caps <i>c2sc</i></span></label>
+        <label class="toggle"><input type="checkbox" data-feature="tnum"><span>Tabular Figures <i>tnum</i></span></label>
+        <label class="toggle"><input type="checkbox" data-feature="onum"><span>Old-Style Figures <i>onum</i></span></label>
+        <label class="toggle"><input type="checkbox" data-feature="ss01"><span>Stylistic Set 1 <i>ss01</i></span></label>
+      </div>
+    </div>
+  </div>
+  <div class="toolbar-preview">
+    <div class="toolbar-preview-inner">
+      <span class="preview-label">Live preview</span>
+      <span class="preview-text" aria-hidden="true">Aa R 0123456789</span>
+      <span class="preview-hint">Current style · weight · features</span>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <section class="specimen-band" aria-labelledby="specimen-title">
+    <div class="section-head">
+      <h2 id="specimen-title">Specimen</h2>
+      <span class="count">5 tests</span>
+    </div>
+    <p class="section-note">
+      Five quick checks: the full alphabet, the Welsh diacritics, a small-caps
+      heading, aligned tabular figures and a line of dingbats. Style and weight
+      controls apply here too; the fixed feature tests keep their own settings.
+      Watch the live preview under the controls when you toggle a feature.
+    </p>
+    <div class="specimen-grid">
+      <article class="specimen-card">
+        <h3>Pangram</h3>
+        <p class="sample specimen-text">The quick brown fox jumps over the lazy dog.</p>
+        <p class="sample specimen-text secondary">Sphinx of black quartz, judge my vow.</p>
+        <p class="caption">Roman or Italic · 400–800</p>
+      </article>
+
+      <article class="specimen-card">
+        <h3>Welsh diacritics</h3>
+        <p class="sample specimen-text welsh">Ŵŵ Ŷŷ Ẁẁ Ẃẃ Ẅẅ Ỳỳ</p>
+        <p class="sample specimen-text secondary">dŵr · ŵy · tŷ</p>
+        <p class="caption">Welsh circumflex, grave, acute &amp; diaeresis</p>
+      </article>
+
+      <article class="specimen-card">
+        <h3>Small-caps heading</h3>
+        <p class="specimen-smallcaps">The Besley Review</p>
+        <p class="caption">smcp + c2sc</p>
+      </article>
+
+      <article class="specimen-card">
+        <h3>Tabular figures</h3>
+        <table class="figures">
+          <tbody>
+            <tr><td>Subtotal</td><td>£1,240.00</td></tr>
+            <tr><td>Postage</td><td>£9.50</td></tr>
+            <tr><td>Tax</td><td>£248.00</td></tr>
+            <tr class="total-row"><td>Total</td><td>£1,497.50</td></tr>
+          </tbody>
+        </table>
+        <p class="caption">tnum · fixed advance widths</p>
+      </article>
+
+      <article class="specimen-card">
+        <h3>Dingbats</h3>
+        <p class="sample specimen-text dingbats">❦ ❧ ★ ☆ ☎ ☏ ❙ ❚ ❛ ❜ ❞</p>
+        <p class="caption">U+2766 · U+2767 · U+2605 …</p>
+      </article>
+    </div>
+  </section>
+
+${sections}
+</main>
+
+<footer>
+  <p>Besley variable subset · upstream <code>${upstream_sha}</code> · wght 400–800</p>
+  <p>Copyright 2022 The Besley Project Authors · SIL Open Font License 1.1 · Generated ${generated_date}</p>
+</footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const weight = document.getElementById("weight");
+  const weightValue = document.getElementById("weight-value");
+  const styleButtons = Array.from(document.querySelectorAll("[data-style]"));
+  const featureInputs = Array.from(document.querySelectorAll("[data-feature]"));
+
+  function setStyle(style) {
+    root.style.setProperty("--style", style);
+    styleButtons.forEach((button) => {
+      const active = button.dataset.style === style;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+  }
+
+  function setFeatures() {
+    const settings = featureInputs.map((input) => {
+      const value = input.checked ? "1" : "0";
+      return '"' + input.dataset.feature + '" ' + value;
+    });
+    root.style.setProperty("--features", settings.join(", "));
+  }
+
+  function setWeight() {
+    root.style.setProperty("--wght", weight.value);
+    weightValue.textContent = weight.value;
+  }
+
+  weight.addEventListener("input", setWeight);
+  styleButtons.forEach((button) => {
+    button.addEventListener("click", () => setStyle(button.dataset.style));
+  });
+  featureInputs.forEach((input) => {
+    input.addEventListener("change", setFeatures);
+  });
+
+  // Browsers may restore form values on reload without firing change/input.
+  setFeatures();
+  setWeight();
+})();
+</script>
+
+</body>
+</html>
