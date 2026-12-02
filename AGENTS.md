@@ -60,7 +60,9 @@ The specimen template must contain these placeholders:
 
 `$font_faces`, `$family`, `$upstream_family`, `$commit`, `$commit_date`,
 `$generated_date`, `$total_glyphs`, `$core_count`, `$margin_count`,
-`$face_cards`, `$digit_rows`, `$core_glyphs`, `$margin_glyphs`, `$face_sizes`.
+`$face_cards`, `$digit_rows`, `$core_glyphs`, `$margin_glyphs`, `$face_sizes`,
+`$size_note`. Place `$size_note` near the top of the page; it shows upstream
+TTF size, subset WOFF2 size and percentage saved.
 
 Then add the font to the root README table and write its README. Add its
 preview link to `pages/index.html` and its folders to the Pages workflow.

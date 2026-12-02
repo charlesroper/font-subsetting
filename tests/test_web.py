@@ -34,6 +34,34 @@ def test_specimen_shows_every_face_and_all_codepoints() -> None:
         assert marker in page
 
 
+def test_specimen_shows_size_saving() -> None:
+    config = load_config(ROOT / "iosevka-charon-mono")
+    manifest = {
+        **MANIFEST,
+        "files": {face.source: {"bytes": 1_048_576} for face in config.faces},
+    }
+    reports = {
+        face.role: FaceReport(
+            role=face.role,
+            weight=face.weight,
+            style=face.style,
+            codepoints=202,
+            missing_margin=(),
+            ascii_advance=500,
+            symbol_advances={},
+            size=65_536,
+            features=(),
+            dropped_optional=(),
+            source_checked=False,
+        )
+        for face in config.faces
+    }
+    page = render_specimen(config, manifest, reports)
+    assert "Upstream TTF <strong>4.00 MiB</strong>" in page
+    assert "subset WOFF2 <strong>256.0 KiB</strong>" in page
+    assert "<strong>93.8% saved</strong>" in page
+
+
 def test_missing_margin_is_flagged() -> None:
     config = load_config(ROOT / "iosevka-charon-mono")
     report = FaceReport(

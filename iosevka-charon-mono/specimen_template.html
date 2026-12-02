@@ -82,6 +82,18 @@ h1 {
   color: var(--muted);
 }
 
+.size-note {
+  margin: 1.1rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.size-note strong {
+  font-weight: 700;
+  color: var(--accent);
+}
+
 .meta {
   display: flex;
   flex-wrap: wrap;
@@ -428,6 +440,7 @@ footer code {
       name and licence metadata, and the eight OpenType features the page may
       use.
     </p>
+    $size_note
     <p class="meta">
       <span>upstream $commit</span>
       <span>$commit_date</span>

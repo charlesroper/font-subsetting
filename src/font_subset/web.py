@@ -78,6 +78,7 @@ def render_specimen(
         core_glyphs=_glyph_cards(core, missing_margin),
         margin_glyphs=_glyph_cards(margin, missing_margin),
         face_sizes=_face_sizes(config, reports),
+        size_note=_size_note(config, manifest, reports),
     )
 
 
@@ -157,6 +158,36 @@ def _glyph_cards(
             "</li>"
         )
     return "\n".join(cards)
+
+
+def _size_note(
+    config: FontConfig, manifest: dict, reports: dict[str, FaceReport]
+) -> str:
+    files = manifest.get("files") or {}
+    original = sum(
+        int(files.get(face.source, {}).get("bytes", 0)) for face in config.faces
+    )
+    subset = sum(
+        report.size for face in config.faces if (report := reports.get(face.role))
+    )
+    if not original or not subset:
+        return ""
+    saved = 100 * (1 - subset / original)
+    return (
+        '<p class="size-note">'
+        f"Upstream TTF <strong>{_human_size(original)}</strong> → "
+        f"subset WOFF2 <strong>{_human_size(subset)}</strong> · "
+        f"<strong>{saved:.1f}% saved</strong>"
+        "</p>"
+    )
+
+
+def _human_size(size: int) -> str:
+    if size >= 1_048_576:
+        return f"{size / 1_048_576:.2f} MiB"
+    if size >= 1024:
+        return f"{size / 1024:.1f} KiB"
+    return f"{size} B"
 
 
 def _face_sizes(config: FontConfig, reports: dict[str, FaceReport]) -> str:
