@@ -17,18 +17,36 @@ def test_face_output(face) -> None:
     if not output.is_file():
         pytest.skip("run `uv run font-subset build iosevka-charon-mono` first")
 
-    report = verify_face(CONFIG, face, CONFIG.raw_dir / face.source, output)
+    source = CONFIG.raw_dir / face.source
+    report = verify_face(
+        CONFIG, face, source if source.is_file() else None, output
+    )
     assert report.codepoints == 203
     assert report.missing_margin == ()
     assert report.ascii_advance == 500
     assert set(report.features) == EXPECTED_FEATURES
     assert report.dropped_optional == ("ccmp",)
     assert report.size <= CONFIG.max_face_bytes
+    assert report.source_checked == source.is_file()
+
+    if source.is_file():
+        with TTFont(source) as font:
+            assert "ccmp" in _feature_tags(font)
 
     with TTFont(output) as font:
         assert font.flavor == "woff2"
         assert font["OS/2"].usWeightClass == face.weight
         assert "tnum" not in _feature_tags(font)
+
+
+def test_outputs_verify_without_source_fonts() -> None:
+    face = CONFIG.faces[0]
+    output = CONFIG.dist_dir / face.output
+    if not output.is_file():
+        pytest.skip("run `uv run font-subset build iosevka-charon-mono` first")
+    report = verify_face(CONFIG, face, None, output)
+    assert report.source_checked is False
+    assert report.codepoints == 203
 
 
 def test_deliverables() -> None:

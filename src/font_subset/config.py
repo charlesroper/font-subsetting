@@ -40,6 +40,7 @@ class FontConfig:
     template: str
     max_face_bytes: int
     fixed_pitch: bool
+    samples: tuple[str, ...]
     core: frozenset[int]
     margin: frozenset[int]
     features: tuple[str, ...]
@@ -90,6 +91,8 @@ class FontConfig:
             raise ConfigError("at least one face is required")
         if not self.core:
             raise ConfigError("subset.core must not be empty")
+        if not self.samples:
+            raise ConfigError("font.samples must not be empty")
         if self.max_face_bytes <= 0:
             raise ConfigError("max_face_bytes must be positive")
         if not self.features:
@@ -161,6 +164,7 @@ def load_config(directory: Path | str) -> FontConfig:
         template=_string(font, "template", config_path),
         max_face_bytes=_integer(font, "max_face_bytes", config_path),
         fixed_pitch=_boolean(font, "fixed_pitch", config_path),
+        samples=tuple(_strings(font, "samples", config_path)),
         core=_codepoints(subset, "core", config_path),
         margin=_codepoints(subset, "margin", config_path),
         features=tuple(_strings(subset, "features", config_path)),

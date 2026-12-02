@@ -88,25 +88,12 @@ def ensure_sources(
             commit_date,
             filenames,
             raw_dir,
-            manifest_path,
             client,
         )
 
     if not pinned:
-        try:
-            commit, commit_date = latest_commit(repository, source_path, client)
-        except (SourceError, httpx.HTTPError) as error:
-            raise SourceError(f"no pinned commit and could not resolve one: {error}") from error
-        print(f"No pin recorded; downloading {repository} @ {commit[:7]}")
-        return _download_all(
-            repository,
-            source_path,
-            commit,
-            commit_date,
-            filenames,
-            raw_dir,
-            manifest_path,
-            client,
+        raise SourceError(
+            "no pin recorded in raw-fonts/SOURCE.json; run a normal build first"
         )
 
     if _cache_is_valid(cached, filenames, raw_dir):
@@ -120,7 +107,6 @@ def ensure_sources(
         cached.get("commit_date"),
         filenames,
         raw_dir,
-        manifest_path,
         client,
     )
 
@@ -143,6 +129,14 @@ def load_manifest(path: Path) -> dict:
     except (FileNotFoundError, OSError, json.JSONDecodeError):
         return {}
     return value if isinstance(value, dict) else {}
+
+
+def write_manifest(raw_dir: Path, manifest: dict) -> None:
+    """Record provenance only after the build and its checks succeed."""
+    atomic_write_bytes(
+        raw_dir / MANIFEST_NAME,
+        (json.dumps(manifest, indent=2) + "\n").encode("utf-8"),
+    )
 
 
 def _matches_source(cached: dict, repository: str, source_path: str) -> bool:
@@ -175,7 +169,6 @@ def _download_all(
     commit_date: str | None,
     filenames: tuple[str, ...],
     raw_dir: Path,
-    manifest_path: Path,
     client: httpx.Client,
 ) -> dict:
     files: dict[str, dict] = {}
@@ -205,10 +198,6 @@ def _download_all(
         "downloaded_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "files": files,
     }
-    atomic_write_bytes(
-        manifest_path,
-        (json.dumps(manifest, indent=2) + "\n").encode("utf-8"),
-    )
     return manifest
 
 

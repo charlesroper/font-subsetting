@@ -9,12 +9,8 @@ from string import Template
 
 from .config import FontConfig
 from .subset import atomic_write_text
+from .verify import FaceReport
 
-STATUS_LINES = (
-    "Claude 3.7 Sonnet · 128k context",
-    "API 99.95% uptime · latency 180 ms · 42.3% faster",
-    "∞ — ▲ ▼ · 3.00 USD/M tokens",
-)
 DIGIT_COLUMNS = (
     "0123456789",
     "0000000000",
@@ -53,7 +49,7 @@ def render_stylesheet(config: FontConfig, manifest: dict) -> str:
 
 
 def render_specimen(
-    config: FontConfig, manifest: dict, reports: dict[str, object]
+    config: FontConfig, manifest: dict, reports: dict[str, FaceReport]
 ) -> str:
     """Fill the per-font template with faces, samples and the codepoint checklist."""
     commit = str(manifest.get("commit", "unknown"))
@@ -63,6 +59,9 @@ def render_specimen(
 
     core = sorted(config.core)
     margin = sorted(config.margin - config.core)
+    missing_margin = {
+        codepoint for report in reports.values() for codepoint in report.missing_margin
+    }
     template = Template((config.directory / config.template).read_text(encoding="utf-8"))
     return template.substitute(
         font_faces=render_stylesheet(config, manifest),
@@ -76,14 +75,14 @@ def render_specimen(
         margin_count=len(margin),
         face_cards=_face_cards(config),
         digit_rows=_digit_rows(config),
-        core_glyphs=_glyph_cards(core),
-        margin_glyphs=_glyph_cards(margin),
+        core_glyphs=_glyph_cards(core, missing_margin),
+        margin_glyphs=_glyph_cards(margin, missing_margin),
         face_sizes=_face_sizes(config, reports),
     )
 
 
 def write_web_outputs(
-    config: FontConfig, manifest: dict, reports: dict[str, object]
+    config: FontConfig, manifest: dict, reports: dict[str, FaceReport]
 ) -> tuple[str, str]:
     """Write the stylesheet and specimen atomically; return their filenames."""
     config.dist_dir.mkdir(parents=True, exist_ok=True)
@@ -105,7 +104,7 @@ def _face_cards(config: FontConfig) -> str:
         )
         lines = "\n".join(
             f'<p class="sample specimen-text" style=\'{style}\'>{html.escape(line)}</p>'
-            for line in STATUS_LINES
+            for line in config.samples
         )
         cards.append(
             '<article class="specimen-card">'
@@ -134,29 +133,37 @@ def _digit_rows(config: FontConfig) -> str:
     return "\n".join(rows)
 
 
-def _glyph_cards(codepoints: list[int]) -> str:
+def _glyph_cards(
+    codepoints: list[int], missing: set[int] | frozenset[int] = frozenset()
+) -> str:
     cards = []
     for codepoint in codepoints:
         character = chr(codepoint)
         name = unicodedata.name(character, "UNNAMED CHARACTER")
         blank = unicodedata.category(character)[0] in {"Z", "C"}
-        class_name = "glyph is-blank" if blank else "glyph"
+        classes = ["glyph"]
+        if blank:
+            classes.append("is-blank")
+        if codepoint in missing:
+            classes.append("is-missing")
         display = "" if blank else html.escape(character)
+        flag = '<span class="glyph-flag">missing</span>' if codepoint in missing else ""
         cards.append(
-            f'<li class="{class_name}" title="U+{codepoint:04X} {html.escape(name)}">'
+            f'<li class="{" ".join(classes)}" title="U+{codepoint:04X} {html.escape(name)}">'
             f'<span class="glyph-char" aria-hidden="true">{display}</span>'
             f'<span class="glyph-cp">U+{codepoint:04X}</span>'
             f'<span class="glyph-name">{html.escape(name)}</span>'
+            f"{flag}"
             "</li>"
         )
     return "\n".join(cards)
 
 
-def _face_sizes(config: FontConfig, reports: dict[str, object]) -> str:
+def _face_sizes(config: FontConfig, reports: dict[str, FaceReport]) -> str:
     rows = []
     for face in config.faces:
         report = reports.get(face.role)
-        size = getattr(report, "size", 0)
+        size = report.size if report else 0
         rows.append(
             "<tr>"
             f"<th scope=\"row\">{html.escape(face.role)}</th>"

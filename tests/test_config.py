@@ -25,3 +25,4 @@ def test_iosevka_faces() -> None:
         ("Bold Italic", 700, "italic"),
     ]
     assert config.family == "Iosevka Charon Mono Subset"
+    assert len(config.samples) == 3

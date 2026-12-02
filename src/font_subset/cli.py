@@ -10,7 +10,12 @@ import httpx
 from fontTools.ttLib import TTFont
 
 from .config import ConfigError, FontConfig, load_config
-from .manifest import SourceError, check_for_update, ensure_sources
+from .manifest import (
+    SourceError,
+    check_for_update,
+    ensure_sources,
+    write_manifest,
+)
 from .subset import atomic_write_bytes, save_woff2, subset_font
 from .verify import (
     FaceReport,
@@ -93,25 +98,27 @@ def _build(font_dir: Path, *, pinned: bool, check: bool) -> int:
     reports: dict[str, FaceReport] = {}
     for face in config.faces:
         print(f"{face.role}:")
-        source_path = config.raw_dir / face.source
+        source_file = config.raw_dir / face.source
         output_path = config.dist_dir / face.output
-        font = TTFont(source_path)
+        font = TTFont(source_file)
         try:
             subset_font(font, config.codepoints, config.features)
             save_woff2(font, output_path)
         finally:
             font.close()
 
-        report = verify_face(config, face, source_path, output_path)
+        report = verify_face(config, face, source_file, output_path)
         reports[face.role] = report
         _print_report(report)
 
     css_name, specimen_name = write_web_outputs(config, manifest, reports)
     verify_deliverables(config)
+    write_manifest(config.raw_dir, manifest)
     print(
         f"wrote dist/{css_name} and dist/{specimen_name} "
         f"for {len(config.codepoints)} codepoints"
     )
+    print(f"recorded {str(manifest.get('commit', 'unknown'))[:7]} in raw-fonts/SOURCE.json")
     print("build and verification passed")
     return 0
 
@@ -120,15 +127,18 @@ def _verify(font_dir: Path) -> int:
     config = load_config(font_dir)
     reports = {}
     for face in config.faces:
+        source_file = config.raw_dir / face.source
         report = verify_face(
             config,
             face,
-            config.raw_dir / face.source,
+            source_file if source_file.is_file() else None,
             config.dist_dir / face.output,
         )
         reports[face.role] = report
         print(f"{face.role}:")
         _print_report(report)
+        if not report.source_checked:
+            print("  source font missing; hinting comparison skipped")
     verify_deliverables(config)
     print("verification passed")
     return 0
@@ -151,6 +161,11 @@ def _print_report(report: FaceReport) -> None:
     print(f"  features: {' '.join(report.features)}")
     if report.dropped_optional:
         print(f"  optional features dropped: {' '.join(report.dropped_optional)}")
+    if report.missing_margin:
+        print(
+            "  missing margin: "
+            + ", ".join(f"U+{codepoint:04X}" for codepoint in report.missing_margin)
+        )
     if symbols:
         print(f"  symbol advances: {symbols}")
 

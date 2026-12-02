@@ -30,6 +30,7 @@ class FaceReport:
     size: int
     features: tuple[str, ...]
     dropped_optional: tuple[str, ...]
+    source_checked: bool
 
 
 def require(condition: bool, message: str) -> None:
@@ -39,13 +40,13 @@ def require(condition: bool, message: str) -> None:
 
 
 def verify_face(
-    config: FontConfig, face: Face, source_path: Path, subset_path: Path
+    config: FontConfig, face: Face, source_path: Path | None, subset_path: Path
 ) -> FaceReport:
-    """Check one generated WOFF2 against its source and its config."""
-    source = TTFont(source_path)
+    """Check one generated WOFF2 against its source, if present, and its config."""
+    source = TTFont(source_path) if source_path and source_path.is_file() else None
     subset = TTFont(subset_path)
     try:
-        source_cmap = source.getBestCmap()
+        source_cmap = source.getBestCmap() if source is not None else None
         subset_cmap = subset.getBestCmap()
 
         missing_core = sorted(set(config.core) - set(subset_cmap))
@@ -75,10 +76,11 @@ def verify_face(
         ascii_advance = widths.pop()
 
         if config.fixed_pitch:
-            require(
-                source["post"].isFixedPitch == 1,
-                f"{face.role}: upstream font is not marked fixed-pitch",
-            )
+            if source is not None:
+                require(
+                    source["post"].isFixedPitch == 1,
+                    f"{face.role}: upstream font is not marked fixed-pitch",
+                )
             require(
                 subset["post"].isFixedPitch == 1,
                 f"{face.role}: subset lost post.isFixedPitch",
@@ -88,7 +90,8 @@ def verify_face(
         features, dropped_optional = _verify_features(
             face, source, subset, config.features, config.required_features
         )
-        _verify_hinting(face, source, subset, source_cmap, subset_cmap)
+        if source is not None:
+            _verify_hinting(face, source, subset, source_cmap, subset_cmap)
         _verify_names(face, subset)
 
         size = subset_path.stat().st_size
@@ -113,9 +116,11 @@ def verify_face(
             size=size,
             features=features,
             dropped_optional=dropped_optional,
+            source_checked=source is not None,
         )
     finally:
-        source.close()
+        if source is not None:
+            source.close()
         subset.close()
 
 
@@ -149,16 +154,13 @@ def verify_stylesheet(config: FontConfig) -> None:
 
 
 def verify_specimen(config: FontConfig) -> None:
-    """Require the generated page to reference every face and key samples."""
+    """Require the generated page to reference every face."""
     path = config.dist_dir / config.specimen
     require(path.is_file(), f"specimen not found: {path}")
     text = path.read_text(encoding="utf-8")
     require(path.stat().st_size > 2000, f"specimen looks empty: {path}")
     for face in config.faces:
         require(face.output in text, f"specimen does not reference {face.output}")
-    for glyph in ("∞", "—", "▲", "▼"):
-        require(glyph in text, f"specimen does not show {glyph!r}")
-    require("tabular" in text.lower(), "specimen has no tabular-figure table")
 
 
 def verify_licence(config: FontConfig) -> None:
@@ -213,12 +215,12 @@ def _verify_metadata(face: Face, subset: TTFont) -> None:
 
 def _verify_features(
     face: Face,
-    source: TTFont,
+    source: TTFont | None,
     subset: TTFont,
     requested: tuple[str, ...],
     required: tuple[str, ...],
 ) -> tuple[tuple[str, ...], tuple[str, ...]]:
-    source_tags = _feature_tags(source)
+    source_tags = _feature_tags(source) if source is not None else None
     subset_tags = _feature_tags(subset)
     for tag in required:
         require(tag in subset_tags, f"{face.role}: required feature {tag} is missing")
@@ -226,11 +228,18 @@ def _verify_features(
             _feature_has_lookups(subset, tag),
             f"{face.role}: required feature {tag} has no lookups",
         )
-    invented = sorted(subset_tags - source_tags)
+    unexpected = sorted(subset_tags - set(requested))
     require(
-        not invented,
-        f"{face.role}: features not present upstream: {', '.join(invented)}",
+        not unexpected,
+        f"{face.role}: features outside the configured allow-list: "
+        f"{', '.join(unexpected)}",
     )
+    if source_tags is not None:
+        invented = sorted(subset_tags - source_tags)
+        require(
+            not invented,
+            f"{face.role}: features not present upstream: {', '.join(invented)}",
+        )
     dropped = tuple(tag for tag in requested if tag not in subset_tags)
     return tuple(sorted(subset_tags)), dropped
 

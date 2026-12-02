@@ -8,6 +8,11 @@ specimen = "specimen.html"
 template = "specimen_template.html"
 max_face_bytes = 32768
 fixed_pitch = true
+samples = [
+  "Claude 3.7 Sonnet · 128k context",
+  "API 99.95% uptime · latency 180 ms · 42.3% faster",
+  "∞ — ▲ ▼ · 3.00 USD/M tokens",
+]
 
 [source]
 repository = "google/fonts"

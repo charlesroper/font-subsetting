@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Iosevka Charon Mono Subset — Web specimen</title>
+<title>Iosevka Charon Mono Subset: web specimen</title>
 <style>
 /*
  * Iosevka Charon Mono Subset, a web subset of Iosevka Charon Mono.
@@ -358,6 +358,17 @@ section { scroll-margin-top: 3rem; }
   border-radius: 3px;
 }
 
+.glyph.is-missing {
+  border-color: var(--accent);
+}
+
+.glyph-flag {
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
 .glyph-cp {
   font-family: var(--font-mono);
   font-size: 0.64rem;
@@ -450,7 +461,7 @@ footer code {
 
 <header class="hero">
   <div>
-    <p class="eyebrow">Static web subset · Four faces</p>
+    <p class="eyebrow">Static web subset · four faces</p>
     <h1>Iosevka Charon Mono Subset</h1>
     <p class="lede">
       A 203-codepoint web subset of Iosevka Charon Mono, self-hosted as
@@ -477,7 +488,7 @@ footer code {
       <span class="count">400 · 700 · roman · italic</span>
     </div>
     <p class="section-note">
-      The same status-page sample in every face, including the double-width
+      Every face shows the same status-page sample, including the double-width
       <code>∞</code>, em dash and triangles. Those four symbols advance
       1,000 units, twice the 500-unit ASCII advance.
     </p>
@@ -534,9 +545,9 @@ footer code {
       <span class="count">100 required</span>
     </div>
     <p class="section-note">
-      Printable ASCII plus middle dot, em dash, infinity and the two triangles.
-      The build fails if any of these is missing. U+00B7 also appears in the
-      Latin-1 margin.
+      The core set is printable ASCII plus middle dot, em dash, infinity and the
+      two triangles. The build fails if any of these is missing. U+00B7 also
+      appears in the Latin-1 margin.
     </p>
     <ul class="glyph-grid">
 <li class="glyph is-blank" title="U+0020 SPACE"><span class="glyph-char" aria-hidden="true"></span><span class="glyph-cp">U+0020</span><span class="glyph-name">SPACE</span></li>
@@ -648,9 +659,9 @@ footer code {
       <span class="count">103 additional</span>
     </div>
     <p class="section-note">
-      Accented Latin, en dash, curly quotes and ellipsis beyond the core set.
-      Missing margin codepoints are reported without failing the build, so a
-      gap stays visible.
+      The margin adds accented Latin, en dash, curly quotes and ellipsis beyond
+      the core set. Missing margin codepoints are reported without failing the
+      build, so a gap stays visible.
     </p>
     <ul class="glyph-grid">
 <li class="glyph is-blank" title="U+00A0 NO-BREAK SPACE"><span class="glyph-char" aria-hidden="true"></span><span class="glyph-cp">U+00A0</span><span class="glyph-name">NO-BREAK SPACE</span></li>
