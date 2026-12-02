@@ -64,10 +64,10 @@ unreachable. Its `SOURCE.json` pin is still recorded.
 The Besley files were rebuilt after the move with Python 3.14.10 and fontTools
 4.69.1. The WOFF2 bytes differ from the pre-move handoff hashes because of the
 toolchain and, before the timestamp fix, the build clock. `besley.css` and
-`OFL.txt` remain byte-identical. The specimen differs by generation date and
-title punctuation. The build still reports 270 codepoints, 119
-punctuation/symbols, and the same feature set. The full before/after record is
-in [besley/BASELINE.md](besley/BASELINE.md).
+`OFL.txt` remain byte-identical. The specimen differs by generation date,
+title punctuation and a licence link. The build still reports 270 codepoints,
+119 punctuation/symbols, and the same feature set. The full before/after record
+is in [besley/BASELINE.md](besley/BASELINE.md).
 
 ## Checks
 

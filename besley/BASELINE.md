@@ -21,7 +21,7 @@ Built with Python 3.14.10 and fontTools 4.69.1. Timestamps are fixed:
 b4712fd2992a6f53845f1a5a8d56b9269171b3917edb682cd2532ebd2819144a  Besley-Roman-subset.woff2
 b5624f18f82d9394bed9b61273fb214c009c1f6971b4cf5ae4e887475dd96e26  Besley-Italic-subset.woff2
 5e7a8b1d6b7242919ec858f570e945f488590074dddd48f74e58505376bbd589  besley.css
-886f5aca62fa738f398bbec376cd56b53f84eafebc06e395159813e1b99ade35  specimen.html
+73a48cdbaf76baff055a844441ff893cee49ebf9f23c3fbbdf81e9faca61da53  specimen.html
 9276de391a2e4fc667adb36766a265ec77af43a92df2938c52a62bd7e2beea15  OFL.txt
 ```
 
@@ -29,7 +29,7 @@ b5624f18f82d9394bed9b61273fb214c009c1f6971b4cf5ae4e887475dd96e26  Besley-Italic-
 the newer Python/fontTools combination compresses to different bytes.
 Verification still reports the same 270 codepoints, feature set and hints. The
 specimen differs because it records the generation date and output sizes, and
-its title punctuation changed.
+its title punctuation and licence link changed.
 
 Before the timestamp fix, repeated builds also embedded a fresh `head.modified`
 value, so even the same toolchain produced different WOFF2 bytes. Rebuilds are
