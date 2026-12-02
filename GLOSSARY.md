@@ -170,4 +170,6 @@ locked environment; `uv run` executes inside it.
 
 **`SOURCE.json`:** the provenance pin described under build terms.
 
-**`dist/`:** generated WOFF2 files, CSS, specimen and the upstream licence.
+**`dist/`:** the generated WOFF2 files and the upstream licence.
+
+**`preview/`:** the generated CSS and specimen page.

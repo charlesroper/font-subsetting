@@ -24,6 +24,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 ROOT = Path(__file__).resolve().parent
 RAW_DIR = ROOT / "raw-fonts"
 DIST_DIR = ROOT / "dist"
+PREVIEW_DIR = ROOT / "preview"
 SOURCE_FILE = RAW_DIR / "SOURCE.json"
 TEMPLATE_FILE = ROOT / "specimen_template.html"
 
@@ -131,7 +132,7 @@ STYLESHEET = """/*
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;
-  src: url("Besley-Roman-subset.woff2") format("woff2");
+  src: url("../dist/Besley-Roman-subset.woff2") format("woff2");
 }
 
 @font-face {
@@ -139,7 +140,7 @@ STYLESHEET = """/*
   font-style: italic;
   font-weight: 400 800;
   font-display: swap;
-  src: url("Besley-Italic-subset.woff2") format("woff2");
+  src: url("../dist/Besley-Italic-subset.woff2") format("woff2");
 }
 
 /* Lower-case letters become small capitals (smcp); capitals become small
@@ -694,17 +695,18 @@ def build_specimen(
         sections="\n".join(sections),
     )
 
-    output = DIST_DIR / "specimen.html"
+    output = PREVIEW_DIR / "specimen.html"
     output.write_text(document, encoding="utf-8")
     print(
-        f"wrote dist/specimen.html "
+        f"wrote preview/specimen.html "
         f"({output.stat().st_size:,} bytes, {len(codepoints)} glyphs)"
     )
 
 
 def write_deliverables() -> None:
-    """Write the stylesheet and copy the upstream licence beside the fonts."""
+    """Write the preview stylesheet and copy the upstream licence beside the fonts."""
     DIST_DIR.mkdir(parents=True, exist_ok=True)
+    PREVIEW_DIR.mkdir(parents=True, exist_ok=True)
     licence_source = RAW_DIR / LICENCE_FILE
     if not licence_source.exists():
         raise FileNotFoundError(
@@ -712,8 +714,9 @@ def write_deliverables() -> None:
             "without the OFL licence."
         )
 
-    (DIST_DIR / "besley.css").write_text(STYLESHEET, encoding="utf-8")
-    print(f"wrote dist/besley.css ({(DIST_DIR / 'besley.css').stat().st_size:,} bytes)")
+    stylesheet = PREVIEW_DIR / "besley.css"
+    stylesheet.write_text(STYLESHEET, encoding="utf-8")
+    print(f"wrote preview/besley.css ({stylesheet.stat().st_size:,} bytes)")
     (DIST_DIR / LICENCE_FILE).write_bytes(licence_source.read_bytes())
 
 

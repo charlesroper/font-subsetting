@@ -19,9 +19,9 @@ uv run pytest
 | [Iosevka Charon Mono Subset](iosevka-charon-mono/README.md) | Four static faces: 400/700 roman and italic | `uv run font-subset build iosevka-charon-mono` | 203 codepoints, generic pipeline |
 | [Besley](besley/README.md) | Variable Roman and Italic, `wght` 400–800 | `uv run python besley/build.py` | original build script, kept intact |
 
-Each font's `dist/` contains the WOFF2 files, CSS, specimen and `OFL.txt`. The
-WOFF2 files, CSS and specimen are generated; edit `font.toml`, the template or
-the tooling, then rebuild.
+Each font's `dist/` contains only its WOFF2 faces and `OFL.txt`. The generated
+CSS and specimen live in `preview/`; edit `font.toml`, the template or the
+tooling, then rebuild.
 
 ## Layout
 
@@ -31,8 +31,8 @@ GLOSSARY.md                generic font, OpenType and Unicode terms
 pyproject.toml             shared Python 3.14 environment
 src/font_subset/           config, manifest, subset, verify, web, CLI
 tests/                     unit tests and built-output checks
-besley/                    build.py, template, raw-fonts/, dist/
-iosevka-charon-mono/       font.toml, build.py, template, raw-fonts/, dist/
+besley/                    build.py, template, raw-fonts/, dist/, preview/
+iosevka-charon-mono/       font.toml, build.py, template, raw-fonts/, dist/, preview/
 ```
 
 ## Updating and reproducibility
@@ -41,12 +41,13 @@ iosevka-charon-mono/       font.toml, build.py, template, raw-fonts/, dist/
 font's source path. If it changed, the build downloads the new files, re-subsets
 and verifies the faces, then records the commit and SHA-256 hashes in
 `raw-fonts/SOURCE.json`. If the commit is unchanged, cached files are reused.
-A failed verification stops before the pin is updated.
+A failed verification stops before the pin is updated. Font files and the
+licence go to `dist/`; the CSS and specimen go to `preview/`.
 
 ```sh
 uv run font-subset build iosevka-charon-mono --check   # report newer commit only
 uv run font-subset build iosevka-charon-mono --pinned  # stay on the recorded pin
-uv run font-subset verify iosevka-charon-mono          # re-check dist/ offline
+uv run font-subset verify iosevka-charon-mono          # re-check outputs
 ```
 
 Same source, toolchain and configuration produce identical WOFF2 bytes;
@@ -63,11 +64,12 @@ unreachable. Its `SOURCE.json` pin is still recorded.
 
 The Besley files were rebuilt after the move with Python 3.14.10 and fontTools
 4.69.1. The WOFF2 bytes differ from the pre-move handoff hashes because of the
-toolchain and, before the timestamp fix, the build clock. `besley.css` and
-`OFL.txt` remain byte-identical. The specimen differs by generation date,
-title punctuation and a licence link. The build still reports 270 codepoints,
-119 punctuation/symbols, and the same feature set. The full before/after record
-is in [besley/BASELINE.md](besley/BASELINE.md).
+toolchain and, before the timestamp fix, the build clock. `OFL.txt` is
+byte-identical. The CSS moved to `preview/` and now uses `../dist/` URLs, so its
+bytes changed. The specimen differs by generation date, title punctuation,
+licence link and the new URLs. The build still reports 270 codepoints, 119
+punctuation/symbols, and the same feature set. The full before/after record is
+in [besley/BASELINE.md](besley/BASELINE.md).
 
 ## Checks
 
@@ -77,9 +79,9 @@ uv run font-subset verify iosevka-charon-mono
 uv run python besley/build.py   # includes its own post-build verification
 ```
 
-`verify` reads only `dist/`. When the gitignored source TTFs are absent, it
-skips the hinting comparison and still checks coverage, metadata, features, CSS
-and the licence.
+`verify` reads `dist/` and `preview/`. When the gitignored source TTFs are
+absent, it skips the hinting comparison and still checks coverage, metadata,
+features, CSS, specimen and the licence.
 
 The shared checks cover:
 
@@ -114,8 +116,8 @@ not in the generic pipeline; a variable font needs its own build script for now.
 ## Preview
 
 ```sh
-uv run python -m http.server 8000 --directory iosevka-charon-mono/dist
-# then open http://127.0.0.1:8000/specimen.html
+uv run python -m http.server 8000 --directory iosevka-charon-mono
+# then open http://127.0.0.1:8000/preview/specimen.html
 ```
 
 Use the HTTP server rather than `file://`, because browsers may block local font

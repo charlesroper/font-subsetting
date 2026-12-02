@@ -16,7 +16,7 @@ def test_stylesheet_has_one_block_per_face() -> None:
     css = render_stylesheet(config, MANIFEST)
     assert css.count("@font-face") == 4
     for face in config.faces:
-        assert css.count(f'url("{face.output}")') == 1
+        assert css.count(f'url("../dist/{face.output}")') == 1
         assert f"font-style: {face.style};" in css
         assert f"font-weight: {face.weight};" in css
     assert css.count(f"unicode-range: {config.unicode_range};") == 4

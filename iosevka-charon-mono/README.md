@@ -20,15 +20,15 @@ uv run font-subset build iosevka-charon-mono
 
 The build checks the newest `google/fonts` commit that touched
 `ofl/iosevkacharonmono`. If the commit changed, the build downloads the four
-TTFs and `OFL.txt`, re-subsets, verifies and rewrites `dist/`. It records the
-commit and per-file SHA-256 hashes in `raw-fonts/SOURCE.json`.
+TTFs and `OFL.txt`, re-subsets, verifies and rewrites `dist/` and `preview/`.
+It records the commit and per-file SHA-256 hashes in `raw-fonts/SOURCE.json`.
 
 Useful variants:
 
 ```sh
 uv run font-subset build iosevka-charon-mono --check   # report only
 uv run font-subset build iosevka-charon-mono --pinned  # no upstream check
-uv run font-subset verify iosevka-charon-mono          # re-check dist/
+uv run font-subset verify iosevka-charon-mono          # re-check outputs
 ```
 
 ## Subset
@@ -62,13 +62,18 @@ U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201D,U+2026,U+221E,U+25B2,U+25BC
 
 ## Output
 
+`dist/` contains only the fonts and the licence:
+
 - `dist/IosevkaCharonMono-Regular-subset.woff2`
 - `dist/IosevkaCharonMono-Bold-subset.woff2`
 - `dist/IosevkaCharonMono-Italic-subset.woff2`
 - `dist/IosevkaCharonMono-BoldItalic-subset.woff2`
-- `dist/iosevka-charon-mono.css`
-- `dist/specimen.html`
 - `dist/OFL.txt`
+
+`preview/` contains the generated CSS and specimen:
+
+- `preview/iosevka-charon-mono.css`
+- `preview/specimen.html`
 
 The CSS family is **Iosevka Charon Mono Subset**, so it avoids a collision with
 a locally installed copy of the upstream family. Internal name IDs stay upstream.

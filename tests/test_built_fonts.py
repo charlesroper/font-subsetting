@@ -49,8 +49,16 @@ def test_outputs_verify_without_source_fonts() -> None:
     assert report.codepoints == 203
 
 
+def test_dist_contains_only_fonts_and_licence() -> None:
+    if not CONFIG.dist_dir.is_dir():
+        pytest.skip("run `uv run font-subset build iosevka-charon-mono` first")
+    actual = {path.name for path in CONFIG.dist_dir.iterdir() if path.is_file()}
+    expected = {face.output for face in CONFIG.faces} | {CONFIG.licence}
+    assert actual == expected
+
+
 def test_deliverables() -> None:
-    if not (CONFIG.dist_dir / CONFIG.stylesheet).is_file():
+    if not (CONFIG.preview_dir / CONFIG.stylesheet).is_file():
         pytest.skip("run `uv run font-subset build iosevka-charon-mono` first")
     verify_deliverables(CONFIG)
 

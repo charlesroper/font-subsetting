@@ -3,50 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Iosevka Charon Mono Subset: web specimen</title>
+<title>Besley: glyph audit</title>
 <style>
-/*
- * Iosevka Charon Mono Subset, a web subset of Iosevka Charon Mono.
- * Upstream: https://github.com/google/fonts/tree/8064df88b17c53a56c84330e31566fbb972726cb/ofl/iosevkacharonmono
- * Copyright 2015-2025 The Iosevka Project Authors.
- * Licensed under the SIL Open Font License, Version 1.1; see OFL.txt.
- */
 @font-face {
-  font-family: "Iosevka Charon Mono Subset";
+  font-family: "Besley";
   font-style: normal;
-  font-weight: 400;
+  font-weight: 400 800;
   font-display: swap;
-  src: url("IosevkaCharonMono-Regular-subset.woff2") format("woff2");
-  unicode-range: U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201D,U+2026,U+221E,U+25B2,U+25BC;
+  src: url("../dist/Besley-Roman-subset.woff2") format("woff2");
 }
-
 @font-face {
-  font-family: "Iosevka Charon Mono Subset";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("IosevkaCharonMono-Bold-subset.woff2") format("woff2");
-  unicode-range: U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201D,U+2026,U+221E,U+25B2,U+25BC;
-}
-
-@font-face {
-  font-family: "Iosevka Charon Mono Subset";
+  font-family: "Besley";
   font-style: italic;
-  font-weight: 400;
+  font-weight: 400 800;
   font-display: swap;
-  src: url("IosevkaCharonMono-Italic-subset.woff2") format("woff2");
-  unicode-range: U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201D,U+2026,U+221E,U+25B2,U+25BC;
+  src: url("../dist/Besley-Italic-subset.woff2") format("woff2");
 }
-
-@font-face {
-  font-family: "Iosevka Charon Mono Subset";
-  font-style: italic;
-  font-weight: 700;
-  font-display: swap;
-  src: url("IosevkaCharonMono-BoldItalic-subset.woff2") format("woff2");
-  unicode-range: U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201D,U+2026,U+221E,U+25B2,U+25BC;
-}
-
 
 :root {
   --paper: #f3ede2;
@@ -57,9 +29,11 @@
   --line: #d6caba;
   --accent: #912f24;
   --accent-soft: #f0d9d3;
+  --wght: 400;
+  --style: normal;
+  --features: "smcp" 0, "c2sc" 0, "tnum" 0, "onum" 0, "ss01" 0;
   --font-ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --font-brand: "Iosevka Charon Mono Subset";
 }
 
 * { box-sizing: border-box; }
@@ -75,7 +49,8 @@ body {
     radial-gradient(circle at 85% 0%, rgba(145, 47, 36, 0.07), transparent 34rem),
     var(--paper);
   color: var(--ink);
-  font-family: var(--font-ui);
+  font-family: "Besley", Georgia, "Times New Roman", serif;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -99,6 +74,7 @@ body {
 
 .eyebrow {
   margin: 0 0 1rem;
+  font-family: var(--font-ui);
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.18em;
@@ -108,18 +84,23 @@ body {
 
 h1 {
   margin: 0;
-  font-family: var(--font-brand), var(--font-mono);
-  font-size: clamp(2.6rem, 6vw, 5.2rem);
-  font-weight: 700;
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  font-size: clamp(3.2rem, 7vw, 6.4rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+h1 em {
+  display: block;
+  font-weight: 400;
+  color: var(--accent);
 }
 
 .lede {
-  max-width: 46rem;
+  max-width: 42rem;
   margin: 1.5rem 0 0;
-  font-size: 1.02rem;
-  line-height: 1.55;
+  font-size: 1.05rem;
+  line-height: 1.5;
   color: var(--muted);
 }
 
@@ -128,6 +109,7 @@ h1 {
   flex-wrap: wrap;
   gap: 0.35rem 1.4rem;
   margin: 1.7rem 0 0;
+  font-family: var(--font-ui);
   font-size: 0.68rem;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -136,33 +118,226 @@ h1 {
 
 .meta span::before {
   content: "·";
-  margin-right: 1.4rem;
+  margin-right: 0.6rem;
   color: var(--accent);
 }
 
 .meta span:first-child::before { content: none; }
 
-.total {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  padding-bottom: 0.4rem;
+.meta code {
   font-family: var(--font-mono);
-  color: var(--accent);
-  white-space: nowrap;
+  font-size: 0.64rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.total {
+  min-width: 10rem;
+  padding-left: 2.2rem;
+  border-left: 1px solid var(--line);
+  text-align: right;
 }
 
 .total-number {
-  font-size: clamp(3.4rem, 6vw, 5.6rem);
-  font-weight: 700;
-  line-height: 0.9;
-  letter-spacing: -0.05em;
+  display: block;
+  font-size: clamp(3.4rem, 6vw, 5.5rem);
+  line-height: 0.82;
+  font-style: italic;
+  color: var(--accent);
 }
 
 .total-label {
-  margin-top: 0.35rem;
-  font-size: 0.62rem;
+  display: block;
+  margin-top: 0.7rem;
+  font-family: var(--font-ui);
+  font-size: 0.64rem;
   letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Sticky toolbar ---------------------------------------------------------- */
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgba(243, 237, 226, 0.93);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.toolbar-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0.7rem 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1.7rem;
+}
+
+.tool-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.tool-label {
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--card);
+}
+
+.seg {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  padding: 0.42rem 0.85rem;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.seg + .seg { border-left: 1px solid var(--line); }
+
+.seg.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.seg:focus-visible,
+.toggle input:focus-visible + span,
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.weight-group input[type="range"] {
+  width: 8.5rem;
+  accent-color: var(--accent);
+  cursor: ew-resize;
+}
+
+#weight-value {
+  min-width: 2.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  text-align: right;
+}
+
+.features-group {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.toggle {
+  position: relative;
+  cursor: pointer;
+}
+
+.toggle input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+}
+
+.toggle span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28rem;
+  padding: 0.35rem 0.62rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  line-height: 1.1;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.toggle span i {
+  font-style: normal;
+  font-size: 0.54rem;
+  letter-spacing: 0.04em;
+  opacity: 0.62;
+}
+
+.toggle input:checked + span {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fffaf3;
+}
+
+.toggle input:checked + span i { opacity: 0.78; }
+
+/* Live feature preview ---------------------------------------------------- */
+
+.toolbar-preview {
+  border-top: 1px solid rgba(214, 202, 186, 0.7);
+  background: rgba(255, 253, 248, 0.45);
+}
+
+.toolbar-preview-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0.26rem 2.5rem 0.3rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+}
+
+.preview-label {
+  font-family: var(--font-ui);
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.preview-text {
+  font-family: "Besley", Georgia, "Times New Roman", serif;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  font-style: var(--style);
+  font-variation-settings: "wght" var(--wght);
+  font-feature-settings: var(--features);
+  font-synthesis: none;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+}
+
+.preview-hint {
+  margin-left: auto;
+  font-family: var(--font-ui);
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -175,9 +350,7 @@ main {
   padding: 2.8rem 2.5rem 6rem;
 }
 
-section { scroll-margin-top: 3rem; }
-
-.specimen-band { margin-bottom: 4.5rem; }
+section { scroll-margin-top: 8rem; }
 
 .section-head {
   display: flex;
@@ -189,11 +362,11 @@ section { scroll-margin-top: 3rem; }
 
 .section-head h2 {
   margin: 0;
-  font-family: var(--font-brand), var(--font-mono);
-  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
-  font-weight: 700;
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  font-weight: 400;
+  font-style: italic;
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
 }
 
 .section-head .count {
@@ -205,34 +378,37 @@ section { scroll-margin-top: 3rem; }
 }
 
 .section-note {
-  max-width: 68ch;
+  max-width: 62ch;
   margin: 0.55rem 0 1.35rem;
   font-size: 0.9rem;
   line-height: 1.5;
   color: var(--muted);
 }
 
-/* Face cards -------------------------------------------------------------- */
+/* Specimen strip ---------------------------------------------------------- */
+
+.specimen-band { margin-bottom: 4.5rem; }
 
 .specimen-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1px;
   border: 1px solid var(--line);
   background: var(--line);
 }
 
 .specimen-card {
-  min-height: 12rem;
+  min-height: 13.5rem;
   padding: 1.25rem 1.15rem 1.15rem;
   background: var(--card);
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 0.65rem;
 }
 
 .specimen-card h3 {
   margin: 0 0 auto;
+  font-family: var(--font-ui);
   font-size: 0.6rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -242,73 +418,79 @@ section { scroll-margin-top: 3rem; }
 
 .sample {
   margin: 0;
-  line-height: 1.35;
-  overflow-wrap: anywhere;
+  font-size: 1.3rem;
+  line-height: 1.3;
+  font-style: var(--style);
+  font-variation-settings: "wght" var(--wght);
+  font-synthesis: none;
 }
 
-.specimen-text {
-  font-size: 1.12rem;
+.sample.secondary {
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.sample.welsh {
+  font-size: 1.32rem;
+  letter-spacing: 0.01em;
+}
+
+.specimen-smallcaps {
+  margin: 0;
+  font-size: 1.55rem;
+  line-height: 1.25;
+  font-style: var(--style);
+  font-variation-settings: "wght" var(--wght);
+  font-feature-settings: "smcp" 1, "c2sc" 1;
+}
+
+.sample.dingbats {
+  font-size: 1.7rem;
+  line-height: 1.35;
+  letter-spacing: 0.12em;
 }
 
 .caption {
   margin: 0;
+  font-family: var(--font-ui);
   font-size: 0.58rem;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-/* Digits ------------------------------------------------------------------ */
-
-.digit-table {
+.figures {
   width: 100%;
   border-collapse: collapse;
-  background: var(--card);
-  border: 1px solid var(--line);
+  margin-top: auto;
+  font-style: var(--style);
+  font-variation-settings: "wght" var(--wght);
+  font-variant-numeric: tabular-nums;
 }
 
-.digit-table th,
-.digit-table td {
-  padding: 0.55rem 0.7rem;
-  border-bottom: 1px solid var(--line);
+.figures td {
+  padding: 0.16rem 0;
+  font-size: 1.02rem;
   text-align: right;
   white-space: nowrap;
 }
 
-.digit-table thead th {
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.digit-table tbody th {
-  text-align: left;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.digit-table tbody th span {
-  display: block;
-  margin-top: 0.15rem;
-  font-weight: 400;
+.figures td:first-child {
+  padding-right: 0.8rem;
+  font-family: var(--font-ui);
   font-size: 0.58rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--muted);
+  text-align: left;
 }
 
-.digit-table td {
-  font-size: 1.18rem;
-  font-variant-numeric: tabular-nums;
+.figures .total-row td {
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--line);
 }
 
-.digit-table tr:last-child th,
-.digit-table tr:last-child td { border-bottom: 0; }
-
-/* Glyph checklist --------------------------------------------------------- */
+/* Glyph sections ---------------------------------------------------------- */
 
 .category { margin-top: 3.6rem; }
 
@@ -322,7 +504,7 @@ section { scroll-margin-top: 3rem; }
 }
 
 .glyph {
-  min-height: 8.4rem;
+  min-height: 8.6rem;
   padding: 0.75rem 0.45rem 0.6rem;
   display: flex;
   flex-direction: column;
@@ -346,27 +528,18 @@ section { scroll-margin-top: 3rem; }
   align-items: center;
   justify-content: center;
   min-height: 2.4rem;
-  font-family: var(--font-brand), var(--font-mono);
   font-size: 2rem;
   line-height: 1.05;
-  font-variant-numeric: tabular-nums;
+  font-style: var(--style);
+  font-variation-settings: "wght" var(--wght);
+  font-feature-settings: var(--features);
+  font-synthesis: none;
 }
 
 .glyph.is-blank .glyph-char {
   min-width: 2.4rem;
   border: 1px dashed var(--line);
   border-radius: 3px;
-}
-
-.glyph.is-missing {
-  border-color: var(--accent);
-}
-
-.glyph-flag {
-  font-size: 0.55rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
 }
 
 .glyph-cp {
@@ -377,6 +550,7 @@ section { scroll-margin-top: 3rem; }
 }
 
 .glyph-name {
+  font-family: var(--font-ui);
   font-size: 0.6rem;
   line-height: 1.32;
   letter-spacing: 0.04em;
@@ -385,69 +559,90 @@ section { scroll-margin-top: 3rem; }
   overflow-wrap: anywhere;
 }
 
-/* Files ------------------------------------------------------------------- */
-
-.face-sizes {
-  width: 100%;
-  border-collapse: collapse;
-  background: var(--card);
-  border: 1px solid var(--line);
+.empty {
+  margin: 0;
+  padding: 2.4rem 1rem;
+  border: 1px dashed var(--line);
+  text-align: center;
+  font-style: italic;
+  color: var(--muted);
 }
 
-.face-sizes th,
-.face-sizes td {
-  padding: 0.55rem 0.7rem;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-  font-size: 0.78rem;
-}
-
-.face-sizes th {
-  width: 12rem;
-  font-weight: 600;
-}
-
-.face-sizes code {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--accent);
-}
-
-.face-sizes td:last-child {
-  text-align: right;
-  font-family: var(--font-mono);
-  white-space: nowrap;
-}
-
-.face-sizes tr:last-child th,
-.face-sizes tr:last-child td { border-bottom: 0; }
+/* Footer ------------------------------------------------------------------ */
 
 footer {
   max-width: 1360px;
   margin: 0 auto;
-  padding: 0 2.5rem 4rem;
-  font-size: 0.72rem;
-  line-height: 1.6;
+  padding: 1.8rem 2.5rem 3rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
   color: var(--muted);
 }
 
+footer p { margin: 0; }
+
 footer code {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--accent);
+  font-size: 0.6rem;
 }
 
-@media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr; }
-  .total { align-items: flex-start; }
+/* Responsive -------------------------------------------------------------- */
+
+@media (max-width: 1120px) {
+  .specimen-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .specimen-card:last-child { grid-column: span 2; }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 3.2rem 1.35rem 2rem;
+  }
+  .total {
+    padding: 1rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    text-align: left;
+    display: flex;
+    align-items: baseline;
+    gap: 0.8rem;
+  }
+  .total-label { margin-top: 0; }
+  .toolbar-inner { padding: 0.6rem 1.35rem; gap: 0.5rem 0.9rem; }
+  .toolbar-preview-inner { padding: 0.24rem 1.35rem 0.28rem; }
+  .preview-hint { display: none; }
+  .features-group { flex-basis: 100%; }
+  .features-group .tool-label { display: none; }
+  .toggles {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.1rem;
+    scrollbar-width: none;
+  }
+  .toggles::-webkit-scrollbar { display: none; }
+  section { scroll-margin-top: 8rem; }
+  main { padding: 2rem 1.35rem 4rem; }
+  footer { padding: 1.6rem 1.35rem 2.5rem; }
+}
+
+@media (max-width: 560px) {
   .specimen-grid { grid-template-columns: 1fr; }
-  .digit-table { display: block; overflow-x: auto; }
+  .specimen-card:last-child { grid-column: auto; }
+  .glyph-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+  .tool-group .tool-label { display: none; }
+  .weight-group input[type="range"] { width: 4.5rem; }
+  .seg { padding: 0.4rem 0.7rem; }
 }
 
-@media (max-width: 640px) {
-  .hero, main { padding-left: 1.2rem; padding-right: 1.2rem; }
-  .meta span::before { content: none; }
-  .glyph-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+@media (max-width: 380px) {
+  .preview-text { font-size: 1.15rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -461,96 +656,118 @@ footer code {
 
 <header class="hero">
   <div>
-    <p class="eyebrow">Static web subset · four faces</p>
-    <h1>Iosevka Charon Mono Subset</h1>
+    <p class="eyebrow">Variable font · glyph audit</p>
+    <h1>Besley <em>glyph audit</em></h1>
     <p class="lede">
-      A 203-codepoint web subset of Iosevka Charon Mono, self-hosted as
-      four WOFF2 faces. The build keeps upstream hinting, <code>gasp</code>,
-      name and licence metadata, and the eight OpenType features the page may
-      use.
+      Every glyph in the Western European, Welsh and full symbol subset,
+      set across the 400–800 weight axis. Toggle an OpenType feature and the
+      whole grid and the live preview follow.
     </p>
     <p class="meta">
-      <span>upstream 8064df8</span>
-      <span>2026-11-14T15:43:56Z</span>
-      <span>generated 2 December 2026</span>
+      <span><strong>270</strong> glyphs</span>
+      <span>10 categories</span>
+      <span>Roman &amp; Italic</span>
+      <span>Upstream <code>99d5b97</code></span>
     </p>
   </div>
-  <div class="total" aria-label="203 codepoints">
-    <span class="total-number">203</span>
-    <span class="total-label">codepoints in the subset</span>
+  <div class="total" aria-label="270 glyphs">
+    <span class="total-number">270</span>
+    <span class="total-label">glyphs in the subset</span>
   </div>
 </header>
 
+<nav class="toolbar" aria-label="Specimen controls">
+  <div class="toolbar-inner">
+    <div class="tool-group">
+      <span class="tool-label">Style</span>
+      <div class="segmented" role="group" aria-label="Typeface style">
+        <button type="button" class="seg is-active" data-style="normal" aria-pressed="true">Roman</button>
+        <button type="button" class="seg" data-style="italic" aria-pressed="false">Italic</button>
+      </div>
+    </div>
+
+    <div class="tool-group weight-group">
+      <label class="tool-label" for="weight">Weight</label>
+      <input id="weight" type="range" min="400" max="800" step="10" value="400" aria-label="Weight" aria-describedby="weight-value">
+      <output id="weight-value" for="weight">400</output>
+    </div>
+
+    <div class="tool-group features-group">
+      <span class="tool-label">Features</span>
+      <div class="toggles" role="group" aria-label="OpenType features for the glyph grid">
+        <label class="toggle"><input type="checkbox" data-feature="smcp"><span>Small Caps <i>smcp</i></span></label>
+        <label class="toggle"><input type="checkbox" data-feature="c2sc"><span>All Small Caps <i>c2sc</i></span></label>
+        <label class="toggle"><input type="checkbox" data-feature="tnum"><span>Tabular Figures <i>tnum</i></span></label>
+        <label class="toggle"><input type="checkbox" data-feature="onum"><span>Old-Style Figures <i>onum</i></span></label>
+        <label class="toggle"><input type="checkbox" data-feature="ss01"><span>Stylistic Set 1 <i>ss01</i></span></label>
+      </div>
+    </div>
+  </div>
+  <div class="toolbar-preview">
+    <div class="toolbar-preview-inner">
+      <span class="preview-label">Live preview</span>
+      <span class="preview-text" aria-hidden="true">Aa R 0123456789</span>
+      <span class="preview-hint">Current style · weight · features</span>
+    </div>
+  </div>
+</nav>
+
 <main>
-  <section class="specimen-band" id="faces" aria-labelledby="faces-title">
+  <section class="specimen-band" aria-labelledby="specimen-title">
     <div class="section-head">
-      <h2 id="faces-title">Four faces, status-page strings</h2>
-      <span class="count">400 · 700 · roman · italic</span>
+      <h2 id="specimen-title">Specimen</h2>
+      <span class="count">5 tests</span>
     </div>
     <p class="section-note">
-      Every face shows the same status-page sample, including the double-width
-      <code>∞</code>, em dash and triangles. Those four symbols advance
-      1,000 units, twice the 500-unit ASCII advance.
+      Five quick checks: the full alphabet, the Welsh diacritics, a small-caps
+      heading, aligned tabular figures and a line of dingbats. Style and weight
+      controls apply here too; the fixed feature tests keep their own settings.
+      Watch the live preview under the controls when you toggle a feature.
     </p>
     <div class="specimen-grid">
-<article class="specimen-card"><h3>Regular · 400 · normal</h3><p class="sample specimen-text" style='font-family: "Iosevka Charon Mono Subset"; font-weight: 400; font-style: normal;'>Claude 3.7 Sonnet · 128k context</p>
-<p class="sample specimen-text" style='font-family: "Iosevka Charon Mono Subset"; font-weight: 400; font-style: normal;'>API 99.95% uptime · latency 180 ms · 42.3% faster</p>
-<p class="sample specimen-text" style='font-family: "Iosevka Charon Mono Subset"; font-weight: 400; font-style: normal;'>∞ — ▲ ▼ · 3.00 USD/M tokens</p><p class="caption">normal · 400</p></article>
-<article class="specimen-card"><h3>Bold · 700 · normal</h3><p class="sample specimen-text" style='font-family: "Iosevka Charon Mono Subset"; font-weight: 700; font-style: normal;'>Claude 3.7 Sonnet · 128k context</p>
-<p class="sample specimen-text" style='font-family: "Iosevka Charon Mono Subset"; font-weight: 700; font-style: normal;'>API 99.95% uptime · latency 180 ms · 42.3% faster</p>
-<p class="sample specimen-text" style='font-family: "Iosevka Charon Mono Subset"; font-weight: 700; font-style: normal;'>∞ — ▲ ▼ · 3.00 USD/M tokens</p><p class="caption">normal · 700</p></article>
-<article class="specimen-card"><h3>Italic · 400 · italic</h3><p class="sample specimen-text" style='font-family: "Iosevka Charon Mono Subset"; font-weight: 400; font-style: italic;'>Claude 3.7 Sonnet · 128k context</p>
-<p class="sample specimen-text" style='font-family: "Iosevka Charon Mono Subset"; font-weight: 400; font-style: italic;'>API 99.95% uptime · latency 180 ms · 42.3% faster</p>
-<p class="sample specimen-text" style='font-family: "Iosevka Charon Mono Subset"; font-weight: 400; font-style: italic;'>∞ — ▲ ▼ · 3.00 USD/M tokens</p><p class="caption">italic · 400</p></article>
-<article class="specimen-card"><h3>Bold Italic · 700 · italic</h3><p class="sample specimen-text" style='font-family: "Iosevka Charon Mono Subset"; font-weight: 700; font-style: italic;'>Claude 3.7 Sonnet · 128k context</p>
-<p class="sample specimen-text" style='font-family: "Iosevka Charon Mono Subset"; font-weight: 700; font-style: italic;'>API 99.95% uptime · latency 180 ms · 42.3% faster</p>
-<p class="sample specimen-text" style='font-family: "Iosevka Charon Mono Subset"; font-weight: 700; font-style: italic;'>∞ — ▲ ▼ · 3.00 USD/M tokens</p><p class="caption">italic · 700</p></article>
+      <article class="specimen-card">
+        <h3>Pangram</h3>
+        <p class="sample specimen-text">The quick brown fox jumps over the lazy dog.</p>
+        <p class="sample specimen-text secondary">Sphinx of black quartz, judge my vow.</p>
+        <p class="caption">Roman or Italic · 400–800</p>
+      </article>
+
+      <article class="specimen-card">
+        <h3>Welsh diacritics</h3>
+        <p class="sample specimen-text welsh">Ŵŵ Ŷŷ Ẁẁ Ẃẃ Ẅẅ Ỳỳ</p>
+        <p class="sample specimen-text secondary">dŵr · ŵy · tŷ</p>
+        <p class="caption">Welsh circumflex, grave, acute &amp; diaeresis</p>
+      </article>
+
+      <article class="specimen-card">
+        <h3>Small-caps heading</h3>
+        <p class="specimen-smallcaps">The Besley Review</p>
+        <p class="caption">smcp + c2sc</p>
+      </article>
+
+      <article class="specimen-card">
+        <h3>Tabular figures</h3>
+        <table class="figures">
+          <tbody>
+            <tr><td>Subtotal</td><td>£1,240.00</td></tr>
+            <tr><td>Postage</td><td>£9.50</td></tr>
+            <tr><td>Tax</td><td>£248.00</td></tr>
+            <tr class="total-row"><td>Total</td><td>£1,497.50</td></tr>
+          </tbody>
+        </table>
+        <p class="caption">tnum · fixed advance widths</p>
+      </article>
+
+      <article class="specimen-card">
+        <h3>Dingbats</h3>
+        <p class="sample specimen-text dingbats">❦ ❧ ★ ☆ ☎ ☏ ❙ ❚ ❛ ❜ ❞</p>
+        <p class="caption">U+2766 · U+2767 · U+2605 …</p>
+      </article>
     </div>
   </section>
 
-  <section class="specimen-band" id="digits" aria-labelledby="digits-title">
-    <div class="section-head">
-      <h2 id="digits-title">Tabular digits</h2>
-      <span class="count">same strings in every face</span>
-    </div>
-    <p class="section-note">
-      The font has no <code>tnum</code> feature; its default digits are already
-      fixed-width. The page uses <code>font-variant-numeric: tabular-nums</code>
-      as the status page does, so browsers keep the tabular digits.
-    </p>
-    <table class="digit-table">
-      <thead>
-        <tr>
-          <th scope="col">Face</th>
-          <th scope="col">Digits</th>
-          <th scope="col">Zeros</th>
-          <th scope="col">Ones</th>
-          <th scope="col">Eights</th>
-          <th scope="col">Amount</th>
-          <th scope="col">Percent</th>
-        </tr>
-      </thead>
-      <tbody>
-<tr><th scope="row">Regular<span>400 · normal</span></th><td style='font-family: "Iosevka Charon Mono Subset"; font-weight: 400; font-style: normal;'>0123456789</td><td style='font-family: "Iosevka Charon Mono Subset"; font-weight: 400; font-style: normal;'>0000000000</td><td style='font-family: "Iosevka Charon Mono Subset"; font-weight: 400; font-style: normal;'>1111111111</td><td style='font-family: "Iosevka Charon Mono Subset"; font-weight: 400; font-style: normal;'>8888888888</td><td style='font-family: "Iosevka Charon Mono Subset"; font-weight: 400; font-style: normal;'>1,234.56</td><td style='font-family: "Iosevka Charon Mono Subset"; font-weight: 400; font-style: normal;'>99.99%</td></tr>
-<tr><th scope="row">Bold<span>700 · normal</span></th><td style='font-family: "Iosevka Charon Mono Subset"; font-weight: 700; font-style: normal;'>0123456789</td><td style='font-family: "Iosevka Charon Mono Subset"; font-weight: 700; font-style: normal;'>0000000000</td><td style='font-family: "Iosevka Charon Mono Subset"; font-weight: 700; font-style: normal;'>1111111111</td><td style='font-family: "Iosevka Charon Mono Subset"; font-weight: 700; font-style: normal;'>8888888888</td><td style='font-family: "Iosevka Charon Mono Subset"; font-weight: 700; font-style: normal;'>1,234.56</td><td style='font-family: "Iosevka Charon Mono Subset"; font-weight: 700; font-style: normal;'>99.99%</td></tr>
-<tr><th scope="row">Italic<span>400 · italic</span></th><td style='font-family: "Iosevka Charon Mono Subset"; font-weight: 400; font-style: italic;'>0123456789</td><td style='font-family: "Iosevka Charon Mono Subset"; font-weight: 400; font-style: italic;'>0000000000</td><td style='font-family: "Iosevka Charon Mono Subset"; font-weight: 400; font-style: italic;'>1111111111</td><td style='font-family: "Iosevka Charon Mono Subset"; font-weight: 400; font-style: italic;'>8888888888</td><td style='font-family: "Iosevka Charon Mono Subset"; font-weight: 400; font-style: italic;'>1,234.56</td><td style='font-family: "Iosevka Charon Mono Subset"; font-weight: 400; font-style: italic;'>99.99%</td></tr>
-<tr><th scope="row">Bold Italic<span>700 · italic</span></th><td style='font-family: "Iosevka Charon Mono Subset"; font-weight: 700; font-style: italic;'>0123456789</td><td style='font-family: "Iosevka Charon Mono Subset"; font-weight: 700; font-style: italic;'>0000000000</td><td style='font-family: "Iosevka Charon Mono Subset"; font-weight: 700; font-style: italic;'>1111111111</td><td style='font-family: "Iosevka Charon Mono Subset"; font-weight: 700; font-style: italic;'>8888888888</td><td style='font-family: "Iosevka Charon Mono Subset"; font-weight: 700; font-style: italic;'>1,234.56</td><td style='font-family: "Iosevka Charon Mono Subset"; font-weight: 700; font-style: italic;'>99.99%</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section class="category" id="core" aria-labelledby="core-title">
-    <div class="section-head">
-      <h2 id="core-title">Core codepoints</h2>
-      <span class="count">100 required</span>
-    </div>
-    <p class="section-note">
-      The core set is printable ASCII plus middle dot, em dash, infinity and the
-      two triangles. The build fails if any of these is missing. U+00B7 also
-      appears in the Latin-1 margin.
-    </p>
-    <ul class="glyph-grid">
-<li class="glyph is-blank" title="U+0020 SPACE"><span class="glyph-char" aria-hidden="true"></span><span class="glyph-cp">U+0020</span><span class="glyph-name">SPACE</span></li>
+<section class="category" id="basic-latin" aria-labelledby="basic-latin-title"><div class="section-head"><h2 id="basic-latin-title">Basic Latin</h2><span class="count">95</span></div><p class="section-note">ASCII letters, digits and punctuation.</p><ul class="glyph-grid">
+<li class="glyph is-blank" title="U+0020 SPACE"><span class="glyph-char" aria-hidden="true"> </span><span class="glyph-cp">U+0020</span><span class="glyph-name">SPACE</span></li>
 <li class="glyph" title="U+0021 EXCLAMATION MARK"><span class="glyph-char" aria-hidden="true">!</span><span class="glyph-cp">U+0021</span><span class="glyph-name">EXCLAMATION MARK</span></li>
 <li class="glyph" title="U+0022 QUOTATION MARK"><span class="glyph-char" aria-hidden="true">&quot;</span><span class="glyph-cp">U+0022</span><span class="glyph-name">QUOTATION MARK</span></li>
 <li class="glyph" title="U+0023 NUMBER SIGN"><span class="glyph-char" aria-hidden="true">#</span><span class="glyph-cp">U+0023</span><span class="glyph-name">NUMBER SIGN</span></li>
@@ -645,56 +862,17 @@ footer code {
 <li class="glyph" title="U+007C VERTICAL LINE"><span class="glyph-char" aria-hidden="true">|</span><span class="glyph-cp">U+007C</span><span class="glyph-name">VERTICAL LINE</span></li>
 <li class="glyph" title="U+007D RIGHT CURLY BRACKET"><span class="glyph-char" aria-hidden="true">}</span><span class="glyph-cp">U+007D</span><span class="glyph-name">RIGHT CURLY BRACKET</span></li>
 <li class="glyph" title="U+007E TILDE"><span class="glyph-char" aria-hidden="true">~</span><span class="glyph-cp">U+007E</span><span class="glyph-name">TILDE</span></li>
-<li class="glyph" title="U+00B7 MIDDLE DOT"><span class="glyph-char" aria-hidden="true">·</span><span class="glyph-cp">U+00B7</span><span class="glyph-name">MIDDLE DOT</span></li>
-<li class="glyph" title="U+2014 EM DASH"><span class="glyph-char" aria-hidden="true">—</span><span class="glyph-cp">U+2014</span><span class="glyph-name">EM DASH</span></li>
-<li class="glyph" title="U+221E INFINITY"><span class="glyph-char" aria-hidden="true">∞</span><span class="glyph-cp">U+221E</span><span class="glyph-name">INFINITY</span></li>
-<li class="glyph" title="U+25B2 BLACK UP-POINTING TRIANGLE"><span class="glyph-char" aria-hidden="true">▲</span><span class="glyph-cp">U+25B2</span><span class="glyph-name">BLACK UP-POINTING TRIANGLE</span></li>
-<li class="glyph" title="U+25BC BLACK DOWN-POINTING TRIANGLE"><span class="glyph-char" aria-hidden="true">▼</span><span class="glyph-cp">U+25BC</span><span class="glyph-name">BLACK DOWN-POINTING TRIANGLE</span></li>
-    </ul>
-  </section>
-
-  <section class="category" id="margin" aria-labelledby="margin-title">
-    <div class="section-head">
-      <h2 id="margin-title">Approved margin</h2>
-      <span class="count">103 additional</span>
-    </div>
-    <p class="section-note">
-      The margin adds accented Latin, en dash, curly quotes and ellipsis beyond
-      the core set. Missing margin codepoints are reported without failing the
-      build, so a gap stays visible.
-    </p>
-    <ul class="glyph-grid">
-<li class="glyph is-blank" title="U+00A0 NO-BREAK SPACE"><span class="glyph-char" aria-hidden="true"></span><span class="glyph-cp">U+00A0</span><span class="glyph-name">NO-BREAK SPACE</span></li>
-<li class="glyph" title="U+00A1 INVERTED EXCLAMATION MARK"><span class="glyph-char" aria-hidden="true">¡</span><span class="glyph-cp">U+00A1</span><span class="glyph-name">INVERTED EXCLAMATION MARK</span></li>
-<li class="glyph" title="U+00A2 CENT SIGN"><span class="glyph-char" aria-hidden="true">¢</span><span class="glyph-cp">U+00A2</span><span class="glyph-name">CENT SIGN</span></li>
-<li class="glyph" title="U+00A3 POUND SIGN"><span class="glyph-char" aria-hidden="true">£</span><span class="glyph-cp">U+00A3</span><span class="glyph-name">POUND SIGN</span></li>
-<li class="glyph" title="U+00A4 CURRENCY SIGN"><span class="glyph-char" aria-hidden="true">¤</span><span class="glyph-cp">U+00A4</span><span class="glyph-name">CURRENCY SIGN</span></li>
-<li class="glyph" title="U+00A5 YEN SIGN"><span class="glyph-char" aria-hidden="true">¥</span><span class="glyph-cp">U+00A5</span><span class="glyph-name">YEN SIGN</span></li>
-<li class="glyph" title="U+00A6 BROKEN BAR"><span class="glyph-char" aria-hidden="true">¦</span><span class="glyph-cp">U+00A6</span><span class="glyph-name">BROKEN BAR</span></li>
-<li class="glyph" title="U+00A7 SECTION SIGN"><span class="glyph-char" aria-hidden="true">§</span><span class="glyph-cp">U+00A7</span><span class="glyph-name">SECTION SIGN</span></li>
+</ul></section>
+<section class="category" id="western-european-welsh" aria-labelledby="western-european-welsh-title"><div class="section-head"><h2 id="western-european-welsh-title">Western European &amp; Welsh Diacritics</h2><span class="count">92</span></div><p class="section-note">Latin-1 letters, the French and Dutch ligatures, Welsh circumflex, grave, acute and diaeresis forms, and spacing accents.</p><ul class="glyph-grid">
+<li class="glyph is-blank" title="U+00A0 NO-BREAK SPACE"><span class="glyph-char" aria-hidden="true"> </span><span class="glyph-cp">U+00A0</span><span class="glyph-name">NO-BREAK SPACE</span></li>
 <li class="glyph" title="U+00A8 DIAERESIS"><span class="glyph-char" aria-hidden="true">¨</span><span class="glyph-cp">U+00A8</span><span class="glyph-name">DIAERESIS</span></li>
-<li class="glyph" title="U+00A9 COPYRIGHT SIGN"><span class="glyph-char" aria-hidden="true">©</span><span class="glyph-cp">U+00A9</span><span class="glyph-name">COPYRIGHT SIGN</span></li>
 <li class="glyph" title="U+00AA FEMININE ORDINAL INDICATOR"><span class="glyph-char" aria-hidden="true">ª</span><span class="glyph-cp">U+00AA</span><span class="glyph-name">FEMININE ORDINAL INDICATOR</span></li>
-<li class="glyph" title="U+00AB LEFT-POINTING DOUBLE ANGLE QUOTATION MARK"><span class="glyph-char" aria-hidden="true">«</span><span class="glyph-cp">U+00AB</span><span class="glyph-name">LEFT-POINTING DOUBLE ANGLE QUOTATION MARK</span></li>
-<li class="glyph" title="U+00AC NOT SIGN"><span class="glyph-char" aria-hidden="true">¬</span><span class="glyph-cp">U+00AC</span><span class="glyph-name">NOT SIGN</span></li>
-<li class="glyph is-blank" title="U+00AD SOFT HYPHEN"><span class="glyph-char" aria-hidden="true"></span><span class="glyph-cp">U+00AD</span><span class="glyph-name">SOFT HYPHEN</span></li>
-<li class="glyph" title="U+00AE REGISTERED SIGN"><span class="glyph-char" aria-hidden="true">®</span><span class="glyph-cp">U+00AE</span><span class="glyph-name">REGISTERED SIGN</span></li>
+<li class="glyph is-blank" title="U+00AD SOFT HYPHEN"><span class="glyph-char" aria-hidden="true">­</span><span class="glyph-cp">U+00AD</span><span class="glyph-name">SOFT HYPHEN</span></li>
 <li class="glyph" title="U+00AF MACRON"><span class="glyph-char" aria-hidden="true">¯</span><span class="glyph-cp">U+00AF</span><span class="glyph-name">MACRON</span></li>
-<li class="glyph" title="U+00B0 DEGREE SIGN"><span class="glyph-char" aria-hidden="true">°</span><span class="glyph-cp">U+00B0</span><span class="glyph-name">DEGREE SIGN</span></li>
-<li class="glyph" title="U+00B1 PLUS-MINUS SIGN"><span class="glyph-char" aria-hidden="true">±</span><span class="glyph-cp">U+00B1</span><span class="glyph-name">PLUS-MINUS SIGN</span></li>
-<li class="glyph" title="U+00B2 SUPERSCRIPT TWO"><span class="glyph-char" aria-hidden="true">²</span><span class="glyph-cp">U+00B2</span><span class="glyph-name">SUPERSCRIPT TWO</span></li>
-<li class="glyph" title="U+00B3 SUPERSCRIPT THREE"><span class="glyph-char" aria-hidden="true">³</span><span class="glyph-cp">U+00B3</span><span class="glyph-name">SUPERSCRIPT THREE</span></li>
 <li class="glyph" title="U+00B4 ACUTE ACCENT"><span class="glyph-char" aria-hidden="true">´</span><span class="glyph-cp">U+00B4</span><span class="glyph-name">ACUTE ACCENT</span></li>
 <li class="glyph" title="U+00B5 MICRO SIGN"><span class="glyph-char" aria-hidden="true">µ</span><span class="glyph-cp">U+00B5</span><span class="glyph-name">MICRO SIGN</span></li>
-<li class="glyph" title="U+00B6 PILCROW SIGN"><span class="glyph-char" aria-hidden="true">¶</span><span class="glyph-cp">U+00B6</span><span class="glyph-name">PILCROW SIGN</span></li>
 <li class="glyph" title="U+00B8 CEDILLA"><span class="glyph-char" aria-hidden="true">¸</span><span class="glyph-cp">U+00B8</span><span class="glyph-name">CEDILLA</span></li>
-<li class="glyph" title="U+00B9 SUPERSCRIPT ONE"><span class="glyph-char" aria-hidden="true">¹</span><span class="glyph-cp">U+00B9</span><span class="glyph-name">SUPERSCRIPT ONE</span></li>
 <li class="glyph" title="U+00BA MASCULINE ORDINAL INDICATOR"><span class="glyph-char" aria-hidden="true">º</span><span class="glyph-cp">U+00BA</span><span class="glyph-name">MASCULINE ORDINAL INDICATOR</span></li>
-<li class="glyph" title="U+00BB RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK"><span class="glyph-char" aria-hidden="true">»</span><span class="glyph-cp">U+00BB</span><span class="glyph-name">RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK</span></li>
-<li class="glyph" title="U+00BC VULGAR FRACTION ONE QUARTER"><span class="glyph-char" aria-hidden="true">¼</span><span class="glyph-cp">U+00BC</span><span class="glyph-name">VULGAR FRACTION ONE QUARTER</span></li>
-<li class="glyph" title="U+00BD VULGAR FRACTION ONE HALF"><span class="glyph-char" aria-hidden="true">½</span><span class="glyph-cp">U+00BD</span><span class="glyph-name">VULGAR FRACTION ONE HALF</span></li>
-<li class="glyph" title="U+00BE VULGAR FRACTION THREE QUARTERS"><span class="glyph-char" aria-hidden="true">¾</span><span class="glyph-cp">U+00BE</span><span class="glyph-name">VULGAR FRACTION THREE QUARTERS</span></li>
-<li class="glyph" title="U+00BF INVERTED QUESTION MARK"><span class="glyph-char" aria-hidden="true">¿</span><span class="glyph-cp">U+00BF</span><span class="glyph-name">INVERTED QUESTION MARK</span></li>
 <li class="glyph" title="U+00C0 LATIN CAPITAL LETTER A WITH GRAVE"><span class="glyph-char" aria-hidden="true">À</span><span class="glyph-cp">U+00C0</span><span class="glyph-name">LATIN CAPITAL LETTER A WITH GRAVE</span></li>
 <li class="glyph" title="U+00C1 LATIN CAPITAL LETTER A WITH ACUTE"><span class="glyph-char" aria-hidden="true">Á</span><span class="glyph-cp">U+00C1</span><span class="glyph-name">LATIN CAPITAL LETTER A WITH ACUTE</span></li>
 <li class="glyph" title="U+00C2 LATIN CAPITAL LETTER A WITH CIRCUMFLEX"><span class="glyph-char" aria-hidden="true">Â</span><span class="glyph-cp">U+00C2</span><span class="glyph-name">LATIN CAPITAL LETTER A WITH CIRCUMFLEX</span></li>
@@ -718,7 +896,6 @@ footer code {
 <li class="glyph" title="U+00D4 LATIN CAPITAL LETTER O WITH CIRCUMFLEX"><span class="glyph-char" aria-hidden="true">Ô</span><span class="glyph-cp">U+00D4</span><span class="glyph-name">LATIN CAPITAL LETTER O WITH CIRCUMFLEX</span></li>
 <li class="glyph" title="U+00D5 LATIN CAPITAL LETTER O WITH TILDE"><span class="glyph-char" aria-hidden="true">Õ</span><span class="glyph-cp">U+00D5</span><span class="glyph-name">LATIN CAPITAL LETTER O WITH TILDE</span></li>
 <li class="glyph" title="U+00D6 LATIN CAPITAL LETTER O WITH DIAERESIS"><span class="glyph-char" aria-hidden="true">Ö</span><span class="glyph-cp">U+00D6</span><span class="glyph-name">LATIN CAPITAL LETTER O WITH DIAERESIS</span></li>
-<li class="glyph" title="U+00D7 MULTIPLICATION SIGN"><span class="glyph-char" aria-hidden="true">×</span><span class="glyph-cp">U+00D7</span><span class="glyph-name">MULTIPLICATION SIGN</span></li>
 <li class="glyph" title="U+00D8 LATIN CAPITAL LETTER O WITH STROKE"><span class="glyph-char" aria-hidden="true">Ø</span><span class="glyph-cp">U+00D8</span><span class="glyph-name">LATIN CAPITAL LETTER O WITH STROKE</span></li>
 <li class="glyph" title="U+00D9 LATIN CAPITAL LETTER U WITH GRAVE"><span class="glyph-char" aria-hidden="true">Ù</span><span class="glyph-cp">U+00D9</span><span class="glyph-name">LATIN CAPITAL LETTER U WITH GRAVE</span></li>
 <li class="glyph" title="U+00DA LATIN CAPITAL LETTER U WITH ACUTE"><span class="glyph-char" aria-hidden="true">Ú</span><span class="glyph-cp">U+00DA</span><span class="glyph-name">LATIN CAPITAL LETTER U WITH ACUTE</span></li>
@@ -750,7 +927,6 @@ footer code {
 <li class="glyph" title="U+00F4 LATIN SMALL LETTER O WITH CIRCUMFLEX"><span class="glyph-char" aria-hidden="true">ô</span><span class="glyph-cp">U+00F4</span><span class="glyph-name">LATIN SMALL LETTER O WITH CIRCUMFLEX</span></li>
 <li class="glyph" title="U+00F5 LATIN SMALL LETTER O WITH TILDE"><span class="glyph-char" aria-hidden="true">õ</span><span class="glyph-cp">U+00F5</span><span class="glyph-name">LATIN SMALL LETTER O WITH TILDE</span></li>
 <li class="glyph" title="U+00F6 LATIN SMALL LETTER O WITH DIAERESIS"><span class="glyph-char" aria-hidden="true">ö</span><span class="glyph-cp">U+00F6</span><span class="glyph-name">LATIN SMALL LETTER O WITH DIAERESIS</span></li>
-<li class="glyph" title="U+00F7 DIVISION SIGN"><span class="glyph-char" aria-hidden="true">÷</span><span class="glyph-cp">U+00F7</span><span class="glyph-name">DIVISION SIGN</span></li>
 <li class="glyph" title="U+00F8 LATIN SMALL LETTER O WITH STROKE"><span class="glyph-char" aria-hidden="true">ø</span><span class="glyph-cp">U+00F8</span><span class="glyph-name">LATIN SMALL LETTER O WITH STROKE</span></li>
 <li class="glyph" title="U+00F9 LATIN SMALL LETTER U WITH GRAVE"><span class="glyph-char" aria-hidden="true">ù</span><span class="glyph-cp">U+00F9</span><span class="glyph-name">LATIN SMALL LETTER U WITH GRAVE</span></li>
 <li class="glyph" title="U+00FA LATIN SMALL LETTER U WITH ACUTE"><span class="glyph-char" aria-hidden="true">ú</span><span class="glyph-cp">U+00FA</span><span class="glyph-name">LATIN SMALL LETTER U WITH ACUTE</span></li>
@@ -759,40 +935,176 @@ footer code {
 <li class="glyph" title="U+00FD LATIN SMALL LETTER Y WITH ACUTE"><span class="glyph-char" aria-hidden="true">ý</span><span class="glyph-cp">U+00FD</span><span class="glyph-name">LATIN SMALL LETTER Y WITH ACUTE</span></li>
 <li class="glyph" title="U+00FE LATIN SMALL LETTER THORN"><span class="glyph-char" aria-hidden="true">þ</span><span class="glyph-cp">U+00FE</span><span class="glyph-name">LATIN SMALL LETTER THORN</span></li>
 <li class="glyph" title="U+00FF LATIN SMALL LETTER Y WITH DIAERESIS"><span class="glyph-char" aria-hidden="true">ÿ</span><span class="glyph-cp">U+00FF</span><span class="glyph-name">LATIN SMALL LETTER Y WITH DIAERESIS</span></li>
+<li class="glyph" title="U+0152 LATIN CAPITAL LIGATURE OE"><span class="glyph-char" aria-hidden="true">Œ</span><span class="glyph-cp">U+0152</span><span class="glyph-name">LATIN CAPITAL LIGATURE OE</span></li>
+<li class="glyph" title="U+0153 LATIN SMALL LIGATURE OE"><span class="glyph-char" aria-hidden="true">œ</span><span class="glyph-cp">U+0153</span><span class="glyph-name">LATIN SMALL LIGATURE OE</span></li>
+<li class="glyph" title="U+0174 LATIN CAPITAL LETTER W WITH CIRCUMFLEX"><span class="glyph-char" aria-hidden="true">Ŵ</span><span class="glyph-cp">U+0174</span><span class="glyph-name">LATIN CAPITAL LETTER W WITH CIRCUMFLEX</span></li>
+<li class="glyph" title="U+0175 LATIN SMALL LETTER W WITH CIRCUMFLEX"><span class="glyph-char" aria-hidden="true">ŵ</span><span class="glyph-cp">U+0175</span><span class="glyph-name">LATIN SMALL LETTER W WITH CIRCUMFLEX</span></li>
+<li class="glyph" title="U+0176 LATIN CAPITAL LETTER Y WITH CIRCUMFLEX"><span class="glyph-char" aria-hidden="true">Ŷ</span><span class="glyph-cp">U+0176</span><span class="glyph-name">LATIN CAPITAL LETTER Y WITH CIRCUMFLEX</span></li>
+<li class="glyph" title="U+0177 LATIN SMALL LETTER Y WITH CIRCUMFLEX"><span class="glyph-char" aria-hidden="true">ŷ</span><span class="glyph-cp">U+0177</span><span class="glyph-name">LATIN SMALL LETTER Y WITH CIRCUMFLEX</span></li>
+<li class="glyph" title="U+0178 LATIN CAPITAL LETTER Y WITH DIAERESIS"><span class="glyph-char" aria-hidden="true">Ÿ</span><span class="glyph-cp">U+0178</span><span class="glyph-name">LATIN CAPITAL LETTER Y WITH DIAERESIS</span></li>
+<li class="glyph" title="U+02D8 BREVE"><span class="glyph-char" aria-hidden="true">˘</span><span class="glyph-cp">U+02D8</span><span class="glyph-name">BREVE</span></li>
+<li class="glyph" title="U+02D9 DOT ABOVE"><span class="glyph-char" aria-hidden="true">˙</span><span class="glyph-cp">U+02D9</span><span class="glyph-name">DOT ABOVE</span></li>
+<li class="glyph" title="U+02DA RING ABOVE"><span class="glyph-char" aria-hidden="true">˚</span><span class="glyph-cp">U+02DA</span><span class="glyph-name">RING ABOVE</span></li>
+<li class="glyph" title="U+02DB OGONEK"><span class="glyph-char" aria-hidden="true">˛</span><span class="glyph-cp">U+02DB</span><span class="glyph-name">OGONEK</span></li>
+<li class="glyph" title="U+02DC SMALL TILDE"><span class="glyph-char" aria-hidden="true">˜</span><span class="glyph-cp">U+02DC</span><span class="glyph-name">SMALL TILDE</span></li>
+<li class="glyph" title="U+02DD DOUBLE ACUTE ACCENT"><span class="glyph-char" aria-hidden="true">˝</span><span class="glyph-cp">U+02DD</span><span class="glyph-name">DOUBLE ACUTE ACCENT</span></li>
+<li class="glyph" title="U+1E80 LATIN CAPITAL LETTER W WITH GRAVE"><span class="glyph-char" aria-hidden="true">Ẁ</span><span class="glyph-cp">U+1E80</span><span class="glyph-name">LATIN CAPITAL LETTER W WITH GRAVE</span></li>
+<li class="glyph" title="U+1E81 LATIN SMALL LETTER W WITH GRAVE"><span class="glyph-char" aria-hidden="true">ẁ</span><span class="glyph-cp">U+1E81</span><span class="glyph-name">LATIN SMALL LETTER W WITH GRAVE</span></li>
+<li class="glyph" title="U+1E82 LATIN CAPITAL LETTER W WITH ACUTE"><span class="glyph-char" aria-hidden="true">Ẃ</span><span class="glyph-cp">U+1E82</span><span class="glyph-name">LATIN CAPITAL LETTER W WITH ACUTE</span></li>
+<li class="glyph" title="U+1E83 LATIN SMALL LETTER W WITH ACUTE"><span class="glyph-char" aria-hidden="true">ẃ</span><span class="glyph-cp">U+1E83</span><span class="glyph-name">LATIN SMALL LETTER W WITH ACUTE</span></li>
+<li class="glyph" title="U+1E84 LATIN CAPITAL LETTER W WITH DIAERESIS"><span class="glyph-char" aria-hidden="true">Ẅ</span><span class="glyph-cp">U+1E84</span><span class="glyph-name">LATIN CAPITAL LETTER W WITH DIAERESIS</span></li>
+<li class="glyph" title="U+1E85 LATIN SMALL LETTER W WITH DIAERESIS"><span class="glyph-char" aria-hidden="true">ẅ</span><span class="glyph-cp">U+1E85</span><span class="glyph-name">LATIN SMALL LETTER W WITH DIAERESIS</span></li>
+<li class="glyph" title="U+1EF2 LATIN CAPITAL LETTER Y WITH GRAVE"><span class="glyph-char" aria-hidden="true">Ỳ</span><span class="glyph-cp">U+1EF2</span><span class="glyph-name">LATIN CAPITAL LETTER Y WITH GRAVE</span></li>
+<li class="glyph" title="U+1EF3 LATIN SMALL LETTER Y WITH GRAVE"><span class="glyph-char" aria-hidden="true">ỳ</span><span class="glyph-cp">U+1EF3</span><span class="glyph-name">LATIN SMALL LETTER Y WITH GRAVE</span></li>
+</ul></section>
+<section class="category" id="punctuation" aria-labelledby="punctuation-title"><div class="section-head"><h2 id="punctuation-title">Punctuation</h2><span class="count">32</span></div><p class="section-note">General punctuation, quotation marks, dashes, primes and the non-ASCII Latin-1 marks.</p><ul class="glyph-grid">
+<li class="glyph" title="U+00A1 INVERTED EXCLAMATION MARK"><span class="glyph-char" aria-hidden="true">¡</span><span class="glyph-cp">U+00A1</span><span class="glyph-name">INVERTED EXCLAMATION MARK</span></li>
+<li class="glyph" title="U+00A7 SECTION SIGN"><span class="glyph-char" aria-hidden="true">§</span><span class="glyph-cp">U+00A7</span><span class="glyph-name">SECTION SIGN</span></li>
+<li class="glyph" title="U+00AB LEFT-POINTING DOUBLE ANGLE QUOTATION MARK"><span class="glyph-char" aria-hidden="true">«</span><span class="glyph-cp">U+00AB</span><span class="glyph-name">LEFT-POINTING DOUBLE ANGLE QUOTATION MARK</span></li>
+<li class="glyph" title="U+00B6 PILCROW SIGN"><span class="glyph-char" aria-hidden="true">¶</span><span class="glyph-cp">U+00B6</span><span class="glyph-name">PILCROW SIGN</span></li>
+<li class="glyph" title="U+00B7 MIDDLE DOT"><span class="glyph-char" aria-hidden="true">·</span><span class="glyph-cp">U+00B7</span><span class="glyph-name">MIDDLE DOT</span></li>
+<li class="glyph" title="U+00BB RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK"><span class="glyph-char" aria-hidden="true">»</span><span class="glyph-cp">U+00BB</span><span class="glyph-name">RIGHT-POINTING DOUBLE ANGLE QUOTATION MARK</span></li>
+<li class="glyph" title="U+00BF INVERTED QUESTION MARK"><span class="glyph-char" aria-hidden="true">¿</span><span class="glyph-cp">U+00BF</span><span class="glyph-name">INVERTED QUESTION MARK</span></li>
+<li class="glyph" title="U+037E GREEK QUESTION MARK"><span class="glyph-char" aria-hidden="true">;</span><span class="glyph-cp">U+037E</span><span class="glyph-name">GREEK QUESTION MARK</span></li>
+<li class="glyph" title="U+0387 GREEK ANO TELEIA"><span class="glyph-char" aria-hidden="true">·</span><span class="glyph-cp">U+0387</span><span class="glyph-name">GREEK ANO TELEIA</span></li>
+<li class="glyph" title="U+2010 HYPHEN"><span class="glyph-char" aria-hidden="true">‐</span><span class="glyph-cp">U+2010</span><span class="glyph-name">HYPHEN</span></li>
+<li class="glyph" title="U+2011 NON-BREAKING HYPHEN"><span class="glyph-char" aria-hidden="true">‑</span><span class="glyph-cp">U+2011</span><span class="glyph-name">NON-BREAKING HYPHEN</span></li>
+<li class="glyph" title="U+2012 FIGURE DASH"><span class="glyph-char" aria-hidden="true">‒</span><span class="glyph-cp">U+2012</span><span class="glyph-name">FIGURE DASH</span></li>
 <li class="glyph" title="U+2013 EN DASH"><span class="glyph-char" aria-hidden="true">–</span><span class="glyph-cp">U+2013</span><span class="glyph-name">EN DASH</span></li>
+<li class="glyph" title="U+2014 EM DASH"><span class="glyph-char" aria-hidden="true">—</span><span class="glyph-cp">U+2014</span><span class="glyph-name">EM DASH</span></li>
+<li class="glyph" title="U+2015 HORIZONTAL BAR"><span class="glyph-char" aria-hidden="true">―</span><span class="glyph-cp">U+2015</span><span class="glyph-name">HORIZONTAL BAR</span></li>
 <li class="glyph" title="U+2018 LEFT SINGLE QUOTATION MARK"><span class="glyph-char" aria-hidden="true">‘</span><span class="glyph-cp">U+2018</span><span class="glyph-name">LEFT SINGLE QUOTATION MARK</span></li>
 <li class="glyph" title="U+2019 RIGHT SINGLE QUOTATION MARK"><span class="glyph-char" aria-hidden="true">’</span><span class="glyph-cp">U+2019</span><span class="glyph-name">RIGHT SINGLE QUOTATION MARK</span></li>
 <li class="glyph" title="U+201A SINGLE LOW-9 QUOTATION MARK"><span class="glyph-char" aria-hidden="true">‚</span><span class="glyph-cp">U+201A</span><span class="glyph-name">SINGLE LOW-9 QUOTATION MARK</span></li>
-<li class="glyph" title="U+201B SINGLE HIGH-REVERSED-9 QUOTATION MARK"><span class="glyph-char" aria-hidden="true">‛</span><span class="glyph-cp">U+201B</span><span class="glyph-name">SINGLE HIGH-REVERSED-9 QUOTATION MARK</span></li>
 <li class="glyph" title="U+201C LEFT DOUBLE QUOTATION MARK"><span class="glyph-char" aria-hidden="true">“</span><span class="glyph-cp">U+201C</span><span class="glyph-name">LEFT DOUBLE QUOTATION MARK</span></li>
 <li class="glyph" title="U+201D RIGHT DOUBLE QUOTATION MARK"><span class="glyph-char" aria-hidden="true">”</span><span class="glyph-cp">U+201D</span><span class="glyph-name">RIGHT DOUBLE QUOTATION MARK</span></li>
+<li class="glyph" title="U+201E DOUBLE LOW-9 QUOTATION MARK"><span class="glyph-char" aria-hidden="true">„</span><span class="glyph-cp">U+201E</span><span class="glyph-name">DOUBLE LOW-9 QUOTATION MARK</span></li>
+<li class="glyph" title="U+2020 DAGGER"><span class="glyph-char" aria-hidden="true">†</span><span class="glyph-cp">U+2020</span><span class="glyph-name">DAGGER</span></li>
+<li class="glyph" title="U+2021 DOUBLE DAGGER"><span class="glyph-char" aria-hidden="true">‡</span><span class="glyph-cp">U+2021</span><span class="glyph-name">DOUBLE DAGGER</span></li>
+<li class="glyph" title="U+2022 BULLET"><span class="glyph-char" aria-hidden="true">•</span><span class="glyph-cp">U+2022</span><span class="glyph-name">BULLET</span></li>
 <li class="glyph" title="U+2026 HORIZONTAL ELLIPSIS"><span class="glyph-char" aria-hidden="true">…</span><span class="glyph-cp">U+2026</span><span class="glyph-name">HORIZONTAL ELLIPSIS</span></li>
-    </ul>
-  </section>
-
-  <section class="category" id="files" aria-labelledby="files-title">
-    <div class="section-head">
-      <h2 id="files-title">Files</h2>
-      <span class="count">self-hosted</span>
-    </div>
-    <table class="face-sizes">
-      <tbody>
-<tr><th scope="row">Regular</th><td><code>IosevkaCharonMono-Regular-subset.woff2</code></td><td>14,072 B</td></tr>
-<tr><th scope="row">Bold</th><td><code>IosevkaCharonMono-Bold-subset.woff2</code></td><td>13,856 B</td></tr>
-<tr><th scope="row">Italic</th><td><code>IosevkaCharonMono-Italic-subset.woff2</code></td><td>15,684 B</td></tr>
-<tr><th scope="row">Bold Italic</th><td><code>IosevkaCharonMono-BoldItalic-subset.woff2</code></td><td>15,664 B</td></tr>
-      </tbody>
-    </table>
-  </section>
+<li class="glyph" title="U+2030 PER MILLE SIGN"><span class="glyph-char" aria-hidden="true">‰</span><span class="glyph-cp">U+2030</span><span class="glyph-name">PER MILLE SIGN</span></li>
+<li class="glyph" title="U+2031 PER TEN THOUSAND SIGN"><span class="glyph-char" aria-hidden="true">‱</span><span class="glyph-cp">U+2031</span><span class="glyph-name">PER TEN THOUSAND SIGN</span></li>
+<li class="glyph" title="U+2032 PRIME"><span class="glyph-char" aria-hidden="true">′</span><span class="glyph-cp">U+2032</span><span class="glyph-name">PRIME</span></li>
+<li class="glyph" title="U+2033 DOUBLE PRIME"><span class="glyph-char" aria-hidden="true">″</span><span class="glyph-cp">U+2033</span><span class="glyph-name">DOUBLE PRIME</span></li>
+<li class="glyph" title="U+2039 SINGLE LEFT-POINTING ANGLE QUOTATION MARK"><span class="glyph-char" aria-hidden="true">‹</span><span class="glyph-cp">U+2039</span><span class="glyph-name">SINGLE LEFT-POINTING ANGLE QUOTATION MARK</span></li>
+<li class="glyph" title="U+203A SINGLE RIGHT-POINTING ANGLE QUOTATION MARK"><span class="glyph-char" aria-hidden="true">›</span><span class="glyph-cp">U+203A</span><span class="glyph-name">SINGLE RIGHT-POINTING ANGLE QUOTATION MARK</span></li>
+<li class="glyph" title="U+203E OVERLINE"><span class="glyph-char" aria-hidden="true">‾</span><span class="glyph-cp">U+203E</span><span class="glyph-name">OVERLINE</span></li>
+</ul></section>
+<section class="category" id="currency" aria-labelledby="currency-title"><div class="section-head"><h2 id="currency-title">Currency</h2><span class="count">5</span></div><p class="section-note">Currency symbols beyond the ASCII dollar sign.</p><ul class="glyph-grid">
+<li class="glyph" title="U+00A2 CENT SIGN"><span class="glyph-char" aria-hidden="true">¢</span><span class="glyph-cp">U+00A2</span><span class="glyph-name">CENT SIGN</span></li>
+<li class="glyph" title="U+00A3 POUND SIGN"><span class="glyph-char" aria-hidden="true">£</span><span class="glyph-cp">U+00A3</span><span class="glyph-name">POUND SIGN</span></li>
+<li class="glyph" title="U+00A4 CURRENCY SIGN"><span class="glyph-char" aria-hidden="true">¤</span><span class="glyph-cp">U+00A4</span><span class="glyph-name">CURRENCY SIGN</span></li>
+<li class="glyph" title="U+00A5 YEN SIGN"><span class="glyph-char" aria-hidden="true">¥</span><span class="glyph-cp">U+00A5</span><span class="glyph-name">YEN SIGN</span></li>
+<li class="glyph" title="U+20AC EURO SIGN"><span class="glyph-char" aria-hidden="true">€</span><span class="glyph-cp">U+20AC</span><span class="glyph-name">EURO SIGN</span></li>
+</ul></section>
+<section class="category" id="maths-technical" aria-labelledby="maths-technical-title"><div class="section-head"><h2 id="maths-technical-title">Maths &amp; Technical</h2><span class="count">25</span></div><p class="section-note">Mathematical operators, superscripts and fractions.</p><ul class="glyph-grid">
+<li class="glyph" title="U+00AC NOT SIGN"><span class="glyph-char" aria-hidden="true">¬</span><span class="glyph-cp">U+00AC</span><span class="glyph-name">NOT SIGN</span></li>
+<li class="glyph" title="U+00B1 PLUS-MINUS SIGN"><span class="glyph-char" aria-hidden="true">±</span><span class="glyph-cp">U+00B1</span><span class="glyph-name">PLUS-MINUS SIGN</span></li>
+<li class="glyph" title="U+00B2 SUPERSCRIPT TWO"><span class="glyph-char" aria-hidden="true">²</span><span class="glyph-cp">U+00B2</span><span class="glyph-name">SUPERSCRIPT TWO</span></li>
+<li class="glyph" title="U+00B3 SUPERSCRIPT THREE"><span class="glyph-char" aria-hidden="true">³</span><span class="glyph-cp">U+00B3</span><span class="glyph-name">SUPERSCRIPT THREE</span></li>
+<li class="glyph" title="U+00B9 SUPERSCRIPT ONE"><span class="glyph-char" aria-hidden="true">¹</span><span class="glyph-cp">U+00B9</span><span class="glyph-name">SUPERSCRIPT ONE</span></li>
+<li class="glyph" title="U+00BC VULGAR FRACTION ONE QUARTER"><span class="glyph-char" aria-hidden="true">¼</span><span class="glyph-cp">U+00BC</span><span class="glyph-name">VULGAR FRACTION ONE QUARTER</span></li>
+<li class="glyph" title="U+00BD VULGAR FRACTION ONE HALF"><span class="glyph-char" aria-hidden="true">½</span><span class="glyph-cp">U+00BD</span><span class="glyph-name">VULGAR FRACTION ONE HALF</span></li>
+<li class="glyph" title="U+00BE VULGAR FRACTION THREE QUARTERS"><span class="glyph-char" aria-hidden="true">¾</span><span class="glyph-cp">U+00BE</span><span class="glyph-name">VULGAR FRACTION THREE QUARTERS</span></li>
+<li class="glyph" title="U+00D7 MULTIPLICATION SIGN"><span class="glyph-char" aria-hidden="true">×</span><span class="glyph-cp">U+00D7</span><span class="glyph-name">MULTIPLICATION SIGN</span></li>
+<li class="glyph" title="U+00F7 DIVISION SIGN"><span class="glyph-char" aria-hidden="true">÷</span><span class="glyph-cp">U+00F7</span><span class="glyph-name">DIVISION SIGN</span></li>
+<li class="glyph" title="U+2044 FRACTION SLASH"><span class="glyph-char" aria-hidden="true">⁄</span><span class="glyph-cp">U+2044</span><span class="glyph-name">FRACTION SLASH</span></li>
+<li class="glyph" title="U+2202 PARTIAL DIFFERENTIAL"><span class="glyph-char" aria-hidden="true">∂</span><span class="glyph-cp">U+2202</span><span class="glyph-name">PARTIAL DIFFERENTIAL</span></li>
+<li class="glyph" title="U+2205 EMPTY SET"><span class="glyph-char" aria-hidden="true">∅</span><span class="glyph-cp">U+2205</span><span class="glyph-name">EMPTY SET</span></li>
+<li class="glyph" title="U+220F N-ARY PRODUCT"><span class="glyph-char" aria-hidden="true">∏</span><span class="glyph-cp">U+220F</span><span class="glyph-name">N-ARY PRODUCT</span></li>
+<li class="glyph" title="U+2211 N-ARY SUMMATION"><span class="glyph-char" aria-hidden="true">∑</span><span class="glyph-cp">U+2211</span><span class="glyph-name">N-ARY SUMMATION</span></li>
+<li class="glyph" title="U+2212 MINUS SIGN"><span class="glyph-char" aria-hidden="true">−</span><span class="glyph-cp">U+2212</span><span class="glyph-name">MINUS SIGN</span></li>
+<li class="glyph" title="U+2215 DIVISION SLASH"><span class="glyph-char" aria-hidden="true">∕</span><span class="glyph-cp">U+2215</span><span class="glyph-name">DIVISION SLASH</span></li>
+<li class="glyph" title="U+2219 BULLET OPERATOR"><span class="glyph-char" aria-hidden="true">∙</span><span class="glyph-cp">U+2219</span><span class="glyph-name">BULLET OPERATOR</span></li>
+<li class="glyph" title="U+221A SQUARE ROOT"><span class="glyph-char" aria-hidden="true">√</span><span class="glyph-cp">U+221A</span><span class="glyph-name">SQUARE ROOT</span></li>
+<li class="glyph" title="U+221E INFINITY"><span class="glyph-char" aria-hidden="true">∞</span><span class="glyph-cp">U+221E</span><span class="glyph-name">INFINITY</span></li>
+<li class="glyph" title="U+222B INTEGRAL"><span class="glyph-char" aria-hidden="true">∫</span><span class="glyph-cp">U+222B</span><span class="glyph-name">INTEGRAL</span></li>
+<li class="glyph" title="U+2248 ALMOST EQUAL TO"><span class="glyph-char" aria-hidden="true">≈</span><span class="glyph-cp">U+2248</span><span class="glyph-name">ALMOST EQUAL TO</span></li>
+<li class="glyph" title="U+2260 NOT EQUAL TO"><span class="glyph-char" aria-hidden="true">≠</span><span class="glyph-cp">U+2260</span><span class="glyph-name">NOT EQUAL TO</span></li>
+<li class="glyph" title="U+2264 LESS-THAN OR EQUAL TO"><span class="glyph-char" aria-hidden="true">≤</span><span class="glyph-cp">U+2264</span><span class="glyph-name">LESS-THAN OR EQUAL TO</span></li>
+<li class="glyph" title="U+2265 GREATER-THAN OR EQUAL TO"><span class="glyph-char" aria-hidden="true">≥</span><span class="glyph-cp">U+2265</span><span class="glyph-name">GREATER-THAN OR EQUAL TO</span></li>
+</ul></section>
+<section class="category" id="arrows" aria-labelledby="arrows-title"><div class="section-head"><h2 id="arrows-title">Arrows</h2><span class="count">0</span></div><p class="section-note">Arrow forms from the Unicode arrows block.</p><p class="empty">No glyphs in this category are present in the subset.</p></section>
+<section class="category" id="geometric-shapes" aria-labelledby="geometric-shapes-title"><div class="section-head"><h2 id="geometric-shapes-title">Geometric Shapes</h2><span class="count">1</span></div><p class="section-note">Geometric shapes present in the font.</p><ul class="glyph-grid">
+<li class="glyph" title="U+25CA LOZENGE"><span class="glyph-char" aria-hidden="true">◊</span><span class="glyph-cp">U+25CA</span><span class="glyph-name">LOZENGE</span></li>
+</ul></section>
+<section class="category" id="miscellaneous-symbols" aria-labelledby="miscellaneous-symbols-title"><div class="section-head"><h2 id="miscellaneous-symbols-title">Miscellaneous Symbols</h2><span class="count">10</span></div><p class="section-note">Stars, telephones, pointing hands and related signs.</p><ul class="glyph-grid">
+<li class="glyph" title="U+2605 BLACK STAR"><span class="glyph-char" aria-hidden="true">★</span><span class="glyph-cp">U+2605</span><span class="glyph-name">BLACK STAR</span></li>
+<li class="glyph" title="U+2606 WHITE STAR"><span class="glyph-char" aria-hidden="true">☆</span><span class="glyph-cp">U+2606</span><span class="glyph-name">WHITE STAR</span></li>
+<li class="glyph" title="U+260E BLACK TELEPHONE"><span class="glyph-char" aria-hidden="true">☎</span><span class="glyph-cp">U+260E</span><span class="glyph-name">BLACK TELEPHONE</span></li>
+<li class="glyph" title="U+260F WHITE TELEPHONE"><span class="glyph-char" aria-hidden="true">☏</span><span class="glyph-cp">U+260F</span><span class="glyph-name">WHITE TELEPHONE</span></li>
+<li class="glyph" title="U+2619 REVERSED ROTATED FLORAL HEART BULLET"><span class="glyph-char" aria-hidden="true">☙</span><span class="glyph-cp">U+2619</span><span class="glyph-name">REVERSED ROTATED FLORAL HEART BULLET</span></li>
+<li class="glyph" title="U+261A BLACK LEFT POINTING INDEX"><span class="glyph-char" aria-hidden="true">☚</span><span class="glyph-cp">U+261A</span><span class="glyph-name">BLACK LEFT POINTING INDEX</span></li>
+<li class="glyph" title="U+261B BLACK RIGHT POINTING INDEX"><span class="glyph-char" aria-hidden="true">☛</span><span class="glyph-cp">U+261B</span><span class="glyph-name">BLACK RIGHT POINTING INDEX</span></li>
+<li class="glyph" title="U+261C WHITE LEFT POINTING INDEX"><span class="glyph-char" aria-hidden="true">☜</span><span class="glyph-cp">U+261C</span><span class="glyph-name">WHITE LEFT POINTING INDEX</span></li>
+<li class="glyph" title="U+261E WHITE RIGHT POINTING INDEX"><span class="glyph-char" aria-hidden="true">☞</span><span class="glyph-cp">U+261E</span><span class="glyph-name">WHITE RIGHT POINTING INDEX</span></li>
+<li class="glyph" title="U+262D HAMMER AND SICKLE"><span class="glyph-char" aria-hidden="true">☭</span><span class="glyph-cp">U+262D</span><span class="glyph-name">HAMMER AND SICKLE</span></li>
+</ul></section>
+<section class="category" id="dingbats" aria-labelledby="dingbats-title"><div class="section-head"><h2 id="dingbats-title">Dingbats</h2><span class="count">2</span></div><p class="section-note">Ornamental dingbats.</p><ul class="glyph-grid">
+<li class="glyph" title="U+2766 FLORAL HEART"><span class="glyph-char" aria-hidden="true">❦</span><span class="glyph-cp">U+2766</span><span class="glyph-name">FLORAL HEART</span></li>
+<li class="glyph" title="U+2767 ROTATED FLORAL HEART BULLET"><span class="glyph-char" aria-hidden="true">❧</span><span class="glyph-cp">U+2767</span><span class="glyph-name">ROTATED FLORAL HEART BULLET</span></li>
+</ul></section>
+<section class="category" id="other-symbols" aria-labelledby="other-symbols-title"><div class="section-head"><h2 id="other-symbols-title">Other Symbols</h2><span class="count">8</span></div><p class="section-note">Broken bar, copyright, registered, degree, numero and Greek signs that fall outside the blocks above.</p><ul class="glyph-grid">
+<li class="glyph" title="U+00A6 BROKEN BAR"><span class="glyph-char" aria-hidden="true">¦</span><span class="glyph-cp">U+00A6</span><span class="glyph-name">BROKEN BAR</span></li>
+<li class="glyph" title="U+00A9 COPYRIGHT SIGN"><span class="glyph-char" aria-hidden="true">©</span><span class="glyph-cp">U+00A9</span><span class="glyph-name">COPYRIGHT SIGN</span></li>
+<li class="glyph" title="U+00AE REGISTERED SIGN"><span class="glyph-char" aria-hidden="true">®</span><span class="glyph-cp">U+00AE</span><span class="glyph-name">REGISTERED SIGN</span></li>
+<li class="glyph" title="U+00B0 DEGREE SIGN"><span class="glyph-char" aria-hidden="true">°</span><span class="glyph-cp">U+00B0</span><span class="glyph-name">DEGREE SIGN</span></li>
+<li class="glyph" title="U+0375 GREEK LOWER NUMERAL SIGN"><span class="glyph-char" aria-hidden="true">͵</span><span class="glyph-cp">U+0375</span><span class="glyph-name">GREEK LOWER NUMERAL SIGN</span></li>
+<li class="glyph" title="U+0384 GREEK TONOS"><span class="glyph-char" aria-hidden="true">΄</span><span class="glyph-cp">U+0384</span><span class="glyph-name">GREEK TONOS</span></li>
+<li class="glyph" title="U+0385 GREEK DIALYTIKA TONOS"><span class="glyph-char" aria-hidden="true">΅</span><span class="glyph-cp">U+0385</span><span class="glyph-name">GREEK DIALYTIKA TONOS</span></li>
+<li class="glyph" title="U+2116 NUMERO SIGN"><span class="glyph-char" aria-hidden="true">№</span><span class="glyph-cp">U+2116</span><span class="glyph-name">NUMERO SIGN</span></li>
+</ul></section>
 </main>
 
 <footer>
-  <p>
-    Generated by <code>font-subset</code> from
-    <code>google/fonts@8064df8</code>. Font software licensed under the
-    <a href="OFL.txt">SIL Open Font License, Version 1.1</a>.
-  </p>
+  <p>Besley variable subset · upstream <code>99d5b97</code> · wght 400–800</p>
+  <p>Copyright 2022 The Besley Project Authors · <a href="../dist/OFL.txt">SIL Open Font License 1.1</a> · Generated 2 December 2026</p>
 </footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const weight = document.getElementById("weight");
+  const weightValue = document.getElementById("weight-value");
+  const styleButtons = Array.from(document.querySelectorAll("[data-style]"));
+  const featureInputs = Array.from(document.querySelectorAll("[data-feature]"));
+
+  function setStyle(style) {
+    root.style.setProperty("--style", style);
+    styleButtons.forEach((button) => {
+      const active = button.dataset.style === style;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+  }
+
+  function setFeatures() {
+    const settings = featureInputs.map((input) => {
+      const value = input.checked ? "1" : "0";
+      return '"' + input.dataset.feature + '" ' + value;
+    });
+    root.style.setProperty("--features", settings.join(", "));
+  }
+
+  function setWeight() {
+    root.style.setProperty("--wght", weight.value);
+    weightValue.textContent = weight.value;
+  }
+
+  weight.addEventListener("input", setWeight);
+  styleButtons.forEach((button) => {
+    button.addEventListener("click", () => setStyle(button.dataset.style));
+  });
+  featureInputs.forEach((input) => {
+    input.addEventListener("change", setFeatures);
+  });
+
+  // Browsers may restore form values on reload without firing change/input.
+  setFeatures();
+  setWeight();
+})();
+</script>
 
 </body>
 </html>

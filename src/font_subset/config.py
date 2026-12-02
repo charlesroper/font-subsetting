@@ -64,6 +64,10 @@ class FontConfig:
         return self.directory / "dist"
 
     @property
+    def preview_dir(self) -> Path:
+        return self.directory / "preview"
+
+    @property
     def source_files(self) -> tuple[str, ...]:
         return tuple(face.source for face in self.faces) + (self.licence,)
 

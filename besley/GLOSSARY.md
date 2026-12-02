@@ -284,13 +284,14 @@ OFL has no Reserved Font Name, so the modified subset may keep the name.
 **`raw-fonts/`:** the downloaded upstream fonts and their provenance file. The
 TTFs are ignored by Git; `SOURCE.json` and `OFL.txt` are tracked.
 
-**`dist/`:** the generated WOFF2 files, `besley.css`, `specimen.html` and
-`OFL.txt`.
+**`dist/`:** the generated WOFF2 files and `OFL.txt`.
+
+**`preview/`:** the generated `besley.css` and `specimen.html`.
 
 **`build.py`:** the build, subset, verification and page-generation script.
 
 **`specimen_template.html`:** the HTML template that becomes
-`dist/specimen.html`.
+`preview/specimen.html`.
 
 ## Besley-specific notes
 

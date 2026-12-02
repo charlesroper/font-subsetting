@@ -9,10 +9,11 @@ One folder per font. The root package builds static-face subsets from a font's
 - Build and update one font: `uv run font-subset build <font-folder>`.
 - Report a newer upstream commit only: add `--check`.
 - Reproduce the recorded commit without an upstream check: add `--pinned`.
-- Re-check `dist/` offline: `uv run font-subset verify <font-folder>`.
+- Re-check `dist/` and `preview/` offline: `uv run font-subset verify <font-folder>`.
 - Tests: `uv run pytest`.
 - Besley: `uv run python besley/build.py`.
-- Preview: `uv run python -m http.server 8000 --directory <font-folder>/dist`.
+- Preview: `uv run python -m http.server 8000 --directory <font-folder>`,
+  then open `/preview/specimen.html`.
 
 Use the workspace `uv` environment and Debian tools. Do not use Termux `pkg`,
 Android Python or Android `uv`.
@@ -23,7 +24,8 @@ Android Python or Android `uv`.
 - `<font>/font.toml`: source, faces, core/margin ranges, features, samples,
   budget.
 - `<font>/raw-fonts/SOURCE.json`: pinned commit and per-file SHA-256 hashes.
-- `<font>/dist/`: generated WOFF2, CSS, specimen and `OFL.txt`.
+- `<font>/dist/`: the WOFF2 faces and `OFL.txt` only.
+- `<font>/preview/`: generated CSS and specimen.
 - `besley/build.py`: the variable-font exception, kept from the original build.
 
 ## Invariants
@@ -38,8 +40,9 @@ Android Python or Android `uv`.
 - Keep hinting (`cvt `, `fpgm`, `prep`, `gasp`, per-glyph instructions), name
   IDs and the licence. Retain only the configured OpenType features; leave
   absent features such as `tnum` out.
-- `dist/*.css` and `dist/specimen.html` are build outputs. Change `font.toml`,
-  the template or the tooling, then rebuild.
+- `dist/` contains only the configured WOFF2 faces and `OFL.txt`. The CSS and
+  specimen are build outputs in `preview/`. Change `font.toml`, the template or
+  the tooling, then rebuild.
 - Outputs stay self-hosted. New CSS families use a `Subset` suffix; Besley
   keeps its existing `Besley` family. Internal name IDs stay upstream.
 - Raw TTFs are gitignored. `SOURCE.json`, `OFL.txt` and `dist/` are tracked.

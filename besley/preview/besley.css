@@ -10,7 +10,7 @@
   font-style: normal;
   font-weight: 400 800;
   font-display: swap;
-  src: url("Besley-Roman-subset.woff2") format("woff2");
+  src: url("../dist/Besley-Roman-subset.woff2") format("woff2");
 }
 
 @font-face {
@@ -18,7 +18,7 @@
   font-style: italic;
   font-weight: 400 800;
   font-display: swap;
-  src: url("Besley-Italic-subset.woff2") format("woff2");
+  src: url("../dist/Besley-Italic-subset.woff2") format("woff2");
 }
 
 /* Lower-case letters become small capitals (smcp); capitals become small

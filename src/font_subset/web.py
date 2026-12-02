@@ -30,7 +30,7 @@ def render_stylesheet(config: FontConfig, manifest: dict) -> str:
         f" * Upstream: https://github.com/{config.repository}/tree/"
         f"{commit}/{config.source_path}\n"
         f" * {config.copyright}\n"
-        " * Licensed under the SIL Open Font License, Version 1.1; see OFL.txt.\n"
+        " * Licensed under the SIL Open Font License, Version 1.1; see OFL.txt in dist/.\n"
         " */\n"
     )
     blocks = []
@@ -41,7 +41,7 @@ def render_stylesheet(config: FontConfig, manifest: dict) -> str:
             f"  font-style: {face.style};\n"
             f"  font-weight: {face.weight};\n"
             "  font-display: swap;\n"
-            f'  src: url("{face.output}") format("woff2");\n'
+            f'  src: url("../dist/{face.output}") format("woff2");\n'
             f"  unicode-range: {config.unicode_range};\n"
             "}\n"
         )
@@ -85,12 +85,12 @@ def write_web_outputs(
     config: FontConfig, manifest: dict, reports: dict[str, FaceReport]
 ) -> tuple[str, str]:
     """Write the stylesheet and specimen atomically; return their filenames."""
-    config.dist_dir.mkdir(parents=True, exist_ok=True)
+    config.preview_dir.mkdir(parents=True, exist_ok=True)
     atomic_write_text(
-        config.dist_dir / config.stylesheet, render_stylesheet(config, manifest)
+        config.preview_dir / config.stylesheet, render_stylesheet(config, manifest)
     )
     atomic_write_text(
-        config.dist_dir / config.specimen, render_specimen(config, manifest, reports)
+        config.preview_dir / config.specimen, render_specimen(config, manifest, reports)
     )
     return config.stylesheet, config.specimen
 

@@ -126,7 +126,7 @@ def verify_face(
 
 def verify_stylesheet(config: FontConfig) -> None:
     """Require one matching @font-face block per configured face."""
-    path = config.dist_dir / config.stylesheet
+    path = config.preview_dir / config.stylesheet
     require(path.is_file(), f"stylesheet not found: {path}")
     blocks = _FONT_FACE.findall(path.read_text(encoding="utf-8"))
     require(
@@ -134,10 +134,10 @@ def verify_stylesheet(config: FontConfig) -> None:
         f"stylesheet has {len(blocks)} @font-face blocks, expected {len(config.faces)}",
     )
     for face in config.faces:
-        matching = [block for block in blocks if f'url("{face.output}")' in block]
+        matching = [block for block in blocks if f'url("../dist/{face.output}")' in block]
         require(
             len(matching) == 1,
-            f"stylesheet must reference {face.output} exactly once",
+            f"stylesheet must reference ../dist/{face.output} exactly once",
         )
         block = matching[0]
         for expected in (
@@ -155,12 +155,13 @@ def verify_stylesheet(config: FontConfig) -> None:
 
 def verify_specimen(config: FontConfig) -> None:
     """Require the generated page to reference every face."""
-    path = config.dist_dir / config.specimen
+    path = config.preview_dir / config.specimen
     require(path.is_file(), f"specimen not found: {path}")
     text = path.read_text(encoding="utf-8")
     require(path.stat().st_size > 2000, f"specimen looks empty: {path}")
     for face in config.faces:
         require(face.output in text, f"specimen does not reference {face.output}")
+    require("../dist/OFL.txt" in text, "specimen does not link the licence")
 
 
 def verify_licence(config: FontConfig) -> None:

@@ -46,7 +46,9 @@ def main(argv: list[str] | None = None) -> int:
         help="report whether a newer upstream commit exists, then stop",
     )
 
-    verify_parser = commands.add_parser("verify", help="re-check the files in dist/")
+    verify_parser = commands.add_parser(
+        "verify", help="re-check the files in dist/ and preview/"
+    )
     verify_parser.add_argument("font_dir", type=Path)
 
     args = parser.parse_args(argv)
@@ -115,7 +117,7 @@ def _build(font_dir: Path, *, pinned: bool, check: bool) -> int:
     verify_deliverables(config)
     write_manifest(config.raw_dir, manifest)
     print(
-        f"wrote dist/{css_name} and dist/{specimen_name} "
+        f"wrote preview/{css_name} and preview/{specimen_name} "
         f"for {len(config.codepoints)} codepoints"
     )
     print(f"recorded {str(manifest.get('commit', 'unknown'))[:7]} in raw-fonts/SOURCE.json")

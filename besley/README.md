@@ -16,13 +16,14 @@ uv run python besley/build.py
 The script checks the newest commit on
 [`indestructible-type/Besley`](https://github.com/indestructible-type/Besley).
 When the commit changed, it downloads the variable fonts into `raw-fonts/` and
-records the new commit in `raw-fonts/SOURCE.json`. It writes:
+records the new commit in `raw-fonts/SOURCE.json`. It writes the fonts and
+licence to `dist/` and the preview to `preview/`:
 
 - `dist/Besley-Roman-subset.woff2`
 - `dist/Besley-Italic-subset.woff2`
-- `dist/besley.css`
-- `dist/specimen.html`
 - `dist/OFL.txt`
+- `preview/besley.css`
+- `preview/specimen.html`
 
 If GitHub cannot be reached, a complete local cache is used. The script is the
 original Besley build and stays separate from the generic `font_subset` package
@@ -41,10 +42,10 @@ Because browsers may block local font requests, serve the directory rather than
 opening the page with `file://`:
 
 ```sh
-uv run python -m http.server 8000 --directory besley/dist
+uv run python -m http.server 8000 --directory besley
 ```
 
-Then open <http://127.0.0.1:8000/specimen.html>.
+Then open <http://127.0.0.1:8000/preview/specimen.html>.
 
 ## Upstream feature note
 
