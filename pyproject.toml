@@ -15,6 +15,10 @@ dependencies = [
     "httpx>=0.28",
 ]
 
+[project.urls]
+Homepage = "https://github.com/charlesroper/font-subsetting"
+Preview = "https://charlesroper.github.io/font-subsetting/"
+
 [project.scripts]
 font-subset = "font_subset.cli:main"
 
