@@ -4,8 +4,8 @@ A reference for reading the subset builds and specimen pages in this workspace.
 It covers the four-letter tags, Unicode terms and build vocabulary that are easy
 to confuse. It is not a complete OpenType or Unicode specification.
 
-**Two quick corrections:** `fphm` is a typo for **`fpgm`** (Font Program), and
-**`onum`** means Old-style Figures.
+Two tags are easy to mistype: `fphm` is a typo for **`fpgm`** (Font Program),
+and **`onum`** means Old-style Figures.
 
 Per-font counts, axes and feature gaps live in each font's own glossary, for
 example [Besley notes](besley/GLOSSARY.md).
@@ -120,7 +120,7 @@ uppercase hex digits; `U+221E` is infinity.
 
 **General category:** Unicode's classification, such as `Lu` (uppercase letter),
 `Ll` (lowercase letter), `Nd` (decimal digit), `P*` (punctuation) or `S*`
-(symbol). The Besley audit uses these categories to group glyphs.
+(symbol). An audit page can use these categories to group glyphs.
 
 **ASCII:** `U+0000`–`U+007F`; printable ASCII is `U+0020`–`U+007E`.
 

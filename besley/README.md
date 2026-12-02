@@ -14,9 +14,9 @@ uv run python besley/build.py
 ```
 
 The script checks the newest commit on
-[`indestructible-type/Besley`](https://github.com/indestructible-type/Besley),
-downloads the variable fonts into `raw-fonts/` when it changed, records the
-commit in `raw-fonts/SOURCE.json`, and writes:
+[`indestructible-type/Besley`](https://github.com/indestructible-type/Besley).
+When the commit changed, it downloads the variable fonts into `raw-fonts/` and
+records the new commit in `raw-fonts/SOURCE.json`. It writes:
 
 - `dist/Besley-Roman-subset.woff2`
 - `dist/Besley-Italic-subset.woff2`
@@ -25,19 +25,20 @@ commit in `raw-fonts/SOURCE.json`, and writes:
 - `dist/OFL.txt`
 
 If GitHub cannot be reached, a complete local cache is used. The script is the
-original, proven Besley build; it intentionally stays separate from the generic
-`font_subset` package used by newer fonts.
+original Besley build and stays separate from the generic `font_subset` package
+used by newer fonts.
 
 The two WOFF2 files keep the `wdth` axis, the `prep` and `gasp` hinting tables,
 and every requested OpenType feature that exists upstream. The upstream weight
 axis is clamped before subsetting. Output timestamps are fixed, so repeated
-builds with the same toolchain are byte-identical. See
-[BASELINE.md](BASELINE.md) for the pre-move and post-move hashes.
+builds with the same toolchain produce identical WOFF2 bytes. The specimen
+records its generation date. See [BASELINE.md](BASELINE.md) for the pre-move and
+post-move hashes.
 
 ## Preview
 
-Serve the directory rather than opening the page with `file://`, because
-browsers may block local font requests:
+Because browsers may block local font requests, serve the directory rather than
+opening the page with `file://`:
 
 ```sh
 uv run python -m http.server 8000 --directory besley/dist
@@ -48,7 +49,7 @@ Then open <http://127.0.0.1:8000/specimen.html>.
 ## Upstream feature note
 
 Besley's variable fonts do not contain `lnum`, `pnum`, `locl`, `case` or `mkmk`,
-so those features cannot be retained. `kern` and `mark` live in GPOS;
+so the subset cannot retain those features. `kern` and `mark` live in GPOS;
 `smcp`, `c2sc`, `tnum`, `onum`, `ss01`, `liga` and `calt` live in GSUB. All of
 those are preserved. Lining figures are the font's default, so `lnum` has no
 substitution to carry over.

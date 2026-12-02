@@ -5,8 +5,9 @@ Regular 400, Bold 700, Italic 400 and Bold Italic 700. The subset covers 203
 codepoints: printable ASCII, the status-page symbols, and an approved Latin-1
 and typographic margin.
 
-Upstream: <https://github.com/google/fonts/tree/main/ofl/iosevkacharonmono>
-Source commit and file hashes: [`raw-fonts/SOURCE.json`](raw-fonts/SOURCE.json).
+Upstream: <https://github.com/google/fonts/tree/main/ofl/iosevkacharonmono>.
+Source commit and file hashes are in
+[`raw-fonts/SOURCE.json`](raw-fonts/SOURCE.json).
 
 ## Build
 
@@ -18,9 +19,9 @@ uv run font-subset build iosevka-charon-mono
 ```
 
 The build checks the newest `google/fonts` commit that touched
-`ofl/iosevkacharonmono`, downloads the four TTFs and `OFL.txt` if the commit
-changed, re-subsets, verifies, and rewrites `dist/`. The commit and per-file
-SHA-256 hashes are recorded in `raw-fonts/SOURCE.json`.
+`ofl/iosevkacharonmono`. If the commit changed, the build downloads the four
+TTFs and `OFL.txt`, re-subsets, verifies and rewrites `dist/`. It records the
+commit and per-file SHA-256 hashes in `raw-fonts/SOURCE.json`.
 
 Useful variants:
 
@@ -32,7 +33,7 @@ uv run font-subset verify iosevka-charon-mono          # re-check dist/
 
 ## Subset
 
-Core, 100 codepoints — the build fails if any is missing:
+The core set has 100 codepoints. The build fails if any is missing:
 
 ```text
 U+0020-007E   printable ASCII
@@ -43,7 +44,7 @@ U+25B2        black up-pointing triangle
 U+25BC        black down-pointing triangle
 ```
 
-Approved margin, 103 additional codepoints — missing ones are reported without
+The approved margin adds 103 codepoints. Missing ones are reported without
 failing:
 
 ```text
@@ -53,7 +54,7 @@ U+2018-201D   curly quotes
 U+2026        ellipsis
 ```
 
-One `unicode-range` value is used in the CSS and the subset:
+The CSS and the subset use one `unicode-range` value:
 
 ```text
 U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201D,U+2026,U+221E,U+25B2,U+25BC
@@ -69,8 +70,8 @@ U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201D,U+2026,U+221E,U+25B2,U+25BC
 - `dist/specimen.html`
 - `dist/OFL.txt`
 
-The CSS family is **Iosevka Charon Mono Subset**, so it cannot collide with a
-locally installed copy of the upstream family. Internal name IDs stay upstream.
+The CSS family is **Iosevka Charon Mono Subset**, so it avoids a collision with
+a locally installed copy of the upstream family. Internal name IDs stay upstream.
 
 ## Feature and metric notes
 
@@ -80,8 +81,8 @@ locally installed copy of the upstream family. Internal name IDs stay upstream.
   codepoints, so the subsetter drops it. The build reports this as an optional
   drop.
 - There is no `tnum` feature. Default digits are already fixed-width, so
-  `font-variant-numeric: tabular-nums` falls back to the tabular default. Do not
-  add a fake `tnum`.
+  `font-variant-numeric: tabular-nums` uses the tabular default. Leave `tnum`
+  out.
 - ASCII advances are 500 units. `∞`, `—`, `▲` and `▼` advance 1,000 units, twice
   the ASCII width; check column widths before using them inline.
 - Hinting (`cvt `, `fpgm`, `prep`, `gasp`) and name/licence metadata are kept.
