@@ -12,6 +12,11 @@ uv run font-subset build iosevka-charon-mono
 uv run pytest
 ```
 
+## Requirements
+
+- `uv`.
+- Python 3.14, installed by `uv` from `.python-version`.
+
 ## Fonts
 
 | Font | Faces | Build | Notes |
@@ -130,6 +135,7 @@ build vocabulary. Per-font notes live in each font folder.
 
 ## Licences
 
-The workspace tooling is local code. Each font keeps its upstream licence in
-`raw-fonts/OFL.txt` and copies it to `dist/OFL.txt` beside the generated WOFF2
-files.
+The Python tooling and documentation are licensed under the MIT licence; see
+[LICENSE](LICENSE). The font files are not covered by the MIT licence. Each font
+keeps its upstream licence in `raw-fonts/OFL.txt` and copies it to
+`dist/OFL.txt` beside the generated WOFF2 files.

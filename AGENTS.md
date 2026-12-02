@@ -15,8 +15,8 @@ One folder per font. The root package builds static-face subsets from a font's
 - Preview: `uv run python -m http.server 8000 --directory <font-folder>`,
   then open `/preview/specimen.html`.
 
-Use the workspace `uv` environment and Debian tools. Do not use Termux `pkg`,
-Android Python or Android `uv`.
+Use the workspace `uv` environment for Python. Do not add a second package
+manager.
 
 ## Layout
 

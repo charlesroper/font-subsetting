@@ -2,6 +2,12 @@
 name = "font-subsetting"
 version = "0.1.0"
 description = "Reproducible self-hosted web-font subsets and specimen pages"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Charles Roper" },
+]
 requires-python = ">=3.14"
 dependencies = [
     "fonttools[woff,unicode]>=4.58",
