@@ -75,6 +75,9 @@ U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201D,U+2026,U+221E,U+25B2,U+25BC
 - `preview/iosevka-charon-mono.css`
 - `preview/specimen.html`
 
+Preview:
+<https://charlesroper.github.io/font-subsetting/iosevka-charon-mono/preview/specimen.html>
+
 The CSS family is **Iosevka Charon Mono Subset**, so it avoids a collision with
 a locally installed copy of the upstream family. Internal name IDs stay upstream.
 

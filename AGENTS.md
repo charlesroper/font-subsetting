@@ -62,7 +62,8 @@ The specimen template must contain these placeholders:
 `$generated_date`, `$total_glyphs`, `$core_count`, `$margin_count`,
 `$face_cards`, `$digit_rows`, `$core_glyphs`, `$margin_glyphs`, `$face_sizes`.
 
-Then add the font to the root README table and write its README.
+Then add the font to the root README table and write its README. Add its
+preview link to `pages/index.html` and its folders to the Pages workflow.
 
 Completion: `font-subset build <folder>`, `font-subset verify <folder>` and
 `uv run pytest` all pass.

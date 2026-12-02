@@ -17,6 +17,14 @@ uv run pytest
 - `uv`.
 - Python 3.14, installed by `uv` from `.python-version`.
 
+## Previews
+
+- [Preview index](https://charlesroper.github.io/font-subsetting/)
+- [Iosevka Charon Mono specimen](https://charlesroper.github.io/font-subsetting/iosevka-charon-mono/preview/specimen.html)
+- [Besley specimen](https://charlesroper.github.io/font-subsetting/besley/preview/specimen.html)
+
+The Pages workflow publishes only `preview/` and `dist/` for each font.
+
 ## Fonts
 
 | Font | Faces | Build | Notes |
@@ -38,6 +46,7 @@ src/font_subset/           config, manifest, subset, verify, web, CLI
 tests/                     unit tests and built-output checks
 besley/                    build.py, template, raw-fonts/, dist/, preview/
 iosevka-charon-mono/       font.toml, build.py, template, raw-fonts/, dist/, preview/
+pages/                     GitHub Pages landing page
 ```
 
 ## Updating and reproducibility

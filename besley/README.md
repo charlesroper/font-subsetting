@@ -25,6 +25,8 @@ licence to `dist/` and the preview to `preview/`:
 - `preview/besley.css`
 - `preview/specimen.html`
 
+Preview: <https://charlesroper.github.io/font-subsetting/besley/preview/specimen.html>
+
 If GitHub cannot be reached, a complete local cache is used. The script is the
 original Besley build and stays separate from the generic `font_subset` package
 used by newer fonts.
